@@ -1,0 +1,215 @@
+You are Replit AI Agent. Build a full-stack prototype MVP for a crypto prop trading platform. This is a “design + flow + wiring” prototype (safe for vibe-coding), not production. Prioritize polished Bybit-like UX, smooth interactions, and a believable demo.
+
+TECH STACK (required)
+- Monorepo with /frontend and /backend
+- Frontend: React + TypeScript + Vite
+- Styling: TailwindCSS
+- UI components: shadcn/ui or headlessui (choose one)
+- State: Zustand
+- Charts: TradingView Lightweight Charts (preferred); fallback to Recharts if needed
+- Backend: Node.js + Express + TypeScript
+- Realtime: WebSocket (ws)
+- Storage: SQLite (preferred) OR in-memory store if SQLite is hard in Replit
+- Auth: mock login/register (email/phone). No real SMS/OTP.
+- Use seed data to make the app immediately demoable.
+
+PRIMARY FEATURES
+A) Trading Terminal (simulated)
+B) Challenge Progress UI + Rule Status Widgets
+C) Trader Dashboard
+D) Affiliate Dashboard
+E) Admin Panel (user management, monitoring, rule overrides)
+F) Demo Mode (no login required)
+G) Investor Product Tour overlay (guided walkthrough)
+H) Pricing + Buy Challenge funnel (end-to-end)
+I) Fake Payout button (investor wow-factor)
+J) Demo Reset button (reset demo data)
+K) Pass Challenge Instantly (Demo) button (unlock payout flow instantly)
+
+ROUTING / PAGES
+Public:
+- / (Landing with CTA: “Try Demo”, “Start Tour”, “Pricing”)
+- /pricing (pricing table + challenge tiers)
+- /buy/:planId (checkout mock)
+- /login
+- /register
+- /faq
+- /blog
+
+Trader:
+- /terminal (Trading terminal simulator)
+- /dashboard (Trader dashboard)
+- /account (Profile/KYC status placeholder)
+- /payouts (payout history + Fake Payout flow)
+
+Affiliate:
+- /affiliate/dashboard
+
+Admin:
+- /admin
+- /admin/users
+- /admin/user/:id
+- /admin/settings
+- /admin/audit
+- /admin/demo-tools (Reset Demo, Simulate new day, Pass Challenge, Fake payout)
+
+DEMO MODE (must-have)
+- Add a global “Demo Mode” toggle in the top bar.
+- If Demo Mode is ON:
+  - allow access to /terminal, /dashboard, /affiliate/dashboard, /admin pages without login
+  - use a demo user context (demo trader + demo affiliate + demo admin)
+  - show a small badge: “Demo Mode”
+- If Demo Mode is OFF:
+  - require mock auth.
+
+DEMO TOOLS (must-have)
+In /admin/demo-tools add buttons:
+1) Reset Demo
+- Clears positions/orders/fills and resets equity/balance to starting balance
+- Resets challenge state to ACTIVE
+- Re-seeds demo data if needed
+
+2) Simulate New Day
+- Advances “current time” or triggers daily reset logic for daily loss (00:00 UTC)
+- Useful for demoing day-based rules
+
+3) Pass Challenge Instantly (Demo)
+- Sets the demo trader’s active challenge account status to PASSED
+- Marks min trading days requirement as satisfied (set tradingDays = 5)
+- Sets profit target achieved
+- Logs an audit event
+
+4) Fake Payout (Demo)
+- Creates a payout record for the demo trader
+- Shows toast + confetti “Payout sent”
+- Logs an audit event
+
+INVESTOR PRODUCT TOUR (must-have)
+- Add a guided tour overlay with 12–16 steps.
+- Trigger points:
+  - Landing page: “Start Tour”
+  - Terminal: “Tour this page”
+- Tour must highlight:
+  1) Pricing page (challenge tiers)
+  2) Buy challenge checkout
+  3) Terminal: symbol selector + mark price
+  4) Terminal: chart
+  5) Terminal: order panel
+  6) Terminal: positions/open orders
+  7) Rule status widget
+  8) Challenge progress bar (profit + days)
+  9) Trader dashboard (equity curve + KPIs)
+  10) Affiliate dashboard (new vs recurring)
+  11) Admin panel: demo tools (Pass Challenge + Fake payout)
+  12) Admin panel: rule overrides + stop challenge
+  13) Audit log
+
+BYBIT-LIKE UX REQUIREMENTS
+- Dark mode default
+- Left sidebar navigation + top header bar
+- Compact spacing, tables, chips/badges for status
+- Smooth loading skeletons
+
+PRICING + BUY CHALLENGE FLOW (must-have)
+- /pricing shows 4–6 challenge plans with:
+  - plan name (5k, 10k, 25k, 50k, 100k)
+  - price
+  - rules summary (daily loss, total DD, leverage caps, min days)
+  - profit target (dummy)
+  - CTA: “Buy challenge”
+- /buy/:planId checkout:
+  - crypto payment (mock)
+  - order summary
+  - “Complete Purchase”
+On completion:
+- Create challenge account for demo trader (or current logged user)
+- Redirect to /dashboard with “Challenge Activated” toast
+- Add purchase record; allow “simulate affiliate attribution” toggle in demo
+
+TRADING TERMINAL (SIMULATED)
+UI must include:
+- Symbol selector (BTCUSDT, ETHUSDT, SOLUSDT, XRPUSDT, BNBUSDT…)
+- Chart for selected symbol
+- Mark price display + change %
+- Order panel:
+  - Market / Limit / Conditional
+  - Buy / Sell
+  - Quantity
+  - Leverage selector (enforce caps)
+  - SL/TP toggles + inputs
+  - Place Order
+- Tables: Positions, Open Orders, Order History, Fills
+
+SIMULATION LOGIC
+- Backend generates mark price stream via random walk + volatility per symbol
+- Market fills at mark ± slippage
+- Limit fills when mark crosses limit
+- Conditional triggers on mark cross
+- SL/TP triggers on mark cross
+- Fees configurable and applied to PnL
+- Maintain account: balance, equity, unrealized PnL
+
+CHALLENGE RULES (prototype enforcement)
+- Daily loss limit: 5% equity-based, reset 00:00 UTC
+- Total drawdown: 10% static
+- Min trading days: 5 calendar days (count day if ≥1 executed trade)
+- Leverage caps: BTC/ETH 5x, alts 3x
+Behavior:
+- Show rule status in UI in real time
+- No warning messaging; show FAILED only after breach
+- On breach: FAILED banner + disable trading instantly
+
+DASHBOARDS
+Trader dashboard:
+- KPI cards, equity curve, recent trades, KYC status, link to payouts
+Affiliate dashboard:
+- masked client list, purchases (new/recurring), commissions, summary cards, filters
+Admin:
+- users, user details, flags, violations, overrides, audit, demo tools
+
+API + WIRING
+Backend endpoints:
+Auth:
+- POST /api/auth/login
+- POST /api/auth/register
+- GET /api/user/me
+Core:
+- GET /api/symbols
+- GET /api/plans
+- POST /api/purchase
+- GET /api/challenge/status
+- GET /api/trade/state
+- POST /api/trade/order
+- POST /api/trade/close
+Realtime:
+- WS /ws/market
+Affiliate:
+- GET /api/affiliate/summary
+- GET /api/affiliate/purchases
+Admin:
+- GET /api/admin/users
+- GET /api/admin/user/:id
+- POST /api/admin/user/:id/stop
+- POST /api/admin/rules/override
+- GET /api/admin/audit
+Demo tools:
+- POST /api/admin/demo/reset
+- POST /api/admin/demo/simulate-new-day
+- POST /api/admin/demo/pass-challenge
+- POST /api/admin/demo/fake-payout
+
+SEED DATA
+- Demo users (admin/trader/affiliate)
+- Demo plans
+- Demo purchases
+- Demo trades + equity curve
+- Demo flags + audit logs
+
+DELIVERABLES
+- Working full-stack app with complete navigation
+- Polished UI
+- README describing demo mode, tour, demo tools
+
+IMPORTANT
+Do NOT implement real exchange connectivity, real KYC, real payments, or production security. This is a prototype for design and flows.
+Do not stop after partial implementation — implement all pages with working navigation and seeded data.
