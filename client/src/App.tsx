@@ -3,25 +3,138 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { SidebarProvider } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/app-sidebar";
+import { TopHeader } from "@/components/top-header";
+import { ProductTour } from "@/components/product-tour";
+import { useAppStore } from "@/lib/store";
+import { useWebSocket } from "@/hooks/use-websocket";
+import { useEffect } from "react";
+
 import NotFound from "@/pages/not-found";
+import Landing from "@/pages/landing";
+import Pricing from "@/pages/pricing";
+import Buy from "@/pages/buy";
+import Login from "@/pages/login";
+import Register from "@/pages/register";
+import FAQ from "@/pages/faq";
+import Blog from "@/pages/blog";
+import Terminal from "@/pages/terminal";
+import Dashboard from "@/pages/dashboard";
+import Account from "@/pages/account";
+import Payouts from "@/pages/payouts";
+import AffiliateDashboard from "@/pages/affiliate-dashboard";
+import AdminOverview from "@/pages/admin/index";
+import AdminUsers from "@/pages/admin/users";
+import UserDetail from "@/pages/admin/user-detail";
+import AdminSettings from "@/pages/admin/settings";
+import AdminAudit from "@/pages/admin/audit";
+import DemoTools from "@/pages/admin/demo-tools";
 
 function Router() {
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      {/* Public Routes */}
+      <Route path="/" component={Landing} />
+      <Route path="/pricing" component={Pricing} />
+      <Route path="/buy/:planId" component={Buy} />
+      <Route path="/login" component={Login} />
+      <Route path="/register" component={Register} />
+      <Route path="/faq" component={FAQ} />
+      <Route path="/blog" component={Blog} />
+      
+      {/* Trader Routes */}
+      <Route path="/terminal" component={Terminal} />
+      <Route path="/dashboard" component={Dashboard} />
+      <Route path="/account" component={Account} />
+      <Route path="/payouts" component={Payouts} />
+      
+      {/* Affiliate Routes */}
+      <Route path="/affiliate/dashboard" component={AffiliateDashboard} />
+      
+      {/* Admin Routes */}
+      <Route path="/admin" component={AdminOverview} />
+      <Route path="/admin/users" component={AdminUsers} />
+      <Route path="/admin/user/:id" component={UserDetail} />
+      <Route path="/admin/settings" component={AdminSettings} />
+      <Route path="/admin/audit" component={AdminAudit} />
+      <Route path="/admin/demo-tools" component={DemoTools} />
+      
+      {/* Fallback */}
       <Route component={NotFound} />
     </Switch>
   );
 }
 
+function AppLayout() {
+  const style = {
+    "--sidebar-width": "14rem",
+    "--sidebar-width-icon": "3rem",
+  };
+  
+  return (
+    <SidebarProvider style={style as React.CSSProperties}>
+      <div className="flex h-screen w-full">
+        <AppSidebar />
+        <div className="flex flex-col flex-1 min-w-0">
+          <TopHeader />
+          <main className="flex-1 overflow-auto">
+            <Router />
+          </main>
+        </div>
+      </div>
+    </SidebarProvider>
+  );
+}
+
 function App() {
+  const { theme, setChallengeAccount, demoMode } = useAppStore();
+  
+  // Initialize WebSocket connection
+  useWebSocket();
+  
+  // Initialize dark mode
+  useEffect(() => {
+    if (theme === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, [theme]);
+  
+  // Initialize demo challenge account
+  useEffect(() => {
+    if (demoMode) {
+      setChallengeAccount({
+        id: "demo-acc",
+        userId: "demo-trader",
+        planId: "25k",
+        status: "active",
+        startingBalance: 25000,
+        currentBalance: 26500,
+        equity: 26800,
+        unrealizedPnl: 300,
+        realizedPnl: 1500,
+        tradingDays: 3,
+        dailyPnl: 450,
+        dailyLossLimit: 1250,
+        totalDrawdown: 2500,
+        highWaterMark: 26500,
+        profitTargetReached: false,
+        dailyLossBreached: false,
+        totalDrawdownBreached: false,
+        createdAt: new Date().toISOString(),
+        lastTradedAt: new Date().toISOString(),
+      });
+    }
+  }, [demoMode, setChallengeAccount]);
+  
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
+        <AppLayout />
+        <ProductTour />
         <Toaster />
-        <Router />
       </TooltipProvider>
     </QueryClientProvider>
   );
