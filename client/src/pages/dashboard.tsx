@@ -207,8 +207,8 @@ export default function Dashboard() {
     );
   }
   
-  // Calculate progress metrics
-  const profitTarget = account.startingBalance * 0.08;
+  // Calculate progress metrics (Stage 1: 10% target)
+  const profitTarget = account.startingBalance * 0.10;
   const profitProgress = Math.min(100, Math.max(0, (account.realizedPnl / profitTarget) * 100));
   const tradingDaysProgress = Math.min(100, (account.tradingDays / 5) * 100);
   
@@ -358,7 +358,7 @@ export default function Dashboard() {
                         <Progress value={tradingDaysProgress} className="h-1.5" />
                       </div>
                     </TableCell>
-                    <TableCell className="text-center text-muted-foreground">5 days</TableCell>
+                    <TableCell className="text-center text-muted-foreground">3 days</TableCell>
                     <TableCell className="text-center text-muted-foreground">N/A</TableCell>
                   </TableRow>
                   <TableRow>
@@ -389,7 +389,7 @@ export default function Dashboard() {
                     <TableCell className="font-medium">
                       <div className="flex items-center gap-2">
                         <TrendingDown className="h-4 w-4 text-muted-foreground" />
-                        Max Drawdown (10%)
+                        Max Drawdown (8%)
                       </div>
                     </TableCell>
                     <TableCell>
@@ -406,14 +406,14 @@ export default function Dashboard() {
                         />
                       </div>
                     </TableCell>
-                    <TableCell className="text-center text-muted-foreground">10%</TableCell>
+                    <TableCell className="text-center text-muted-foreground">8%</TableCell>
                     <TableCell className="text-center text-muted-foreground">10%</TableCell>
                   </TableRow>
                   <TableRow>
                     <TableCell className="font-medium">
                       <div className="flex items-center gap-2">
                         <Target className="h-4 w-4 text-muted-foreground" />
-                        Profit Target (8%)
+                        Profit Target (10%)
                       </div>
                     </TableCell>
                     <TableCell>
@@ -427,8 +427,14 @@ export default function Dashboard() {
                         <Progress value={profitProgress} className="h-1.5" />
                       </div>
                     </TableCell>
-                    <TableCell className="text-center text-muted-foreground">8%</TableCell>
-                    <TableCell className="text-center text-muted-foreground">N/A</TableCell>
+                    <TableCell className="text-center text-muted-foreground">15%</TableCell>
+                    <TableCell className="text-center text-muted-foreground">90-10</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">Payout</TableCell>
+                    <TableCell className="text-center text-muted-foreground">-</TableCell>
+                    <TableCell className="text-center text-muted-foreground">-</TableCell>
+                    <TableCell className="text-center text-muted-foreground">Daily</TableCell>
                   </TableRow>
                 </TableBody>
               </Table>
