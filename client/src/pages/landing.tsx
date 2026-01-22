@@ -41,7 +41,6 @@ const features = [
 const stats = [
   { label: "Active Traders", value: "12,500+" },
   { label: "Total Payouts", value: "$2.4M" },
-  { label: "Success Rate", value: "34%" },
   { label: "Avg. Payout", value: "$4,200" },
 ];
 
@@ -56,11 +55,11 @@ const accountSizes = [
 // Pricing data based on challenge type and account size
 const pricingData = {
   "1-step": {
-    5000: { price: 49, targetProfit: "10%", maxLossDay: "5%", maxDrawdown: "10%", minDays: 5, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
-    10000: { price: 99, targetProfit: "10%", maxLossDay: "5%", maxDrawdown: "10%", minDays: 5, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
-    25000: { price: 199, targetProfit: "10%", maxLossDay: "5%", maxDrawdown: "10%", minDays: 5, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
-    50000: { price: 349, targetProfit: "10%", maxLossDay: "5%", maxDrawdown: "10%", minDays: 5, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
-    100000: { price: 599, targetProfit: "10%", maxLossDay: "5%", maxDrawdown: "10%", minDays: 5, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    5000: { price: 49, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    10000: { price: 99, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    25000: { price: 199, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    50000: { price: 349, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    100000: { price: 599, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
   },
   "2-step": {
     5000: { price: 79, stage1: { targetProfit: "8%", maxLossDay: "5%", maxDrawdown: "10%", minDays: 5 }, stage2: { targetProfit: "6%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 5 }, funded: { targetProfit: "N/A", maxLossDay: "5%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
@@ -104,7 +103,7 @@ export default function Landing() {
             </h1>
             
             <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Instant funding, Instant payouts, with accounts up to $100,000.
+              Instant funding & Instant payouts with accounts up to $100,000.
             </p>
             
             <Button 
@@ -116,6 +115,22 @@ export default function Landing() {
               Get Funded
               <ArrowRight className="h-5 w-5 ml-2" />
             </Button>
+            
+            {/* Trustpilot Badge */}
+            <div className="flex items-center justify-center gap-3 mt-6" data-testid="trustpilot-badge">
+              <span className="text-lg font-semibold">Excellent</span>
+              <div className="flex gap-0.5">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <div key={star} className="w-6 h-6 bg-[#00b67a] flex items-center justify-center">
+                    <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                  </div>
+                ))}
+              </div>
+              <span className="text-sm text-muted-foreground">840 reviews on</span>
+              <span className="font-semibold">Trustpilot</span>
+            </div>
           </div>
         </div>
       </section>
@@ -123,7 +138,7 @@ export default function Landing() {
       {/* Stats Section */}
       <section className="py-12 border-y border-border bg-card/50">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-3 gap-8">
             {stats.map((stat) => (
               <div key={stat.label} className="text-center" data-testid={`stat-${stat.label.toLowerCase().replace(/\s/g, '-')}`}>
                 <p className="text-3xl md:text-4xl font-bold text-primary mb-1">
@@ -283,7 +298,10 @@ export default function Landing() {
                         </div>
                       </TableHead>
                       {challengeType === "1-step" ? (
-                        <TableHead className="text-center">CHALLENGE</TableHead>
+                        <>
+                          <TableHead className="text-center">STEP 1</TableHead>
+                          <TableHead className="text-center">FUNDED</TableHead>
+                        </>
                       ) : (
                         <>
                           <TableHead className="text-center">STAGE 1</TableHead>
@@ -302,7 +320,10 @@ export default function Landing() {
                         </div>
                       </TableCell>
                       {challengeType === "1-step" ? (
-                        <TableCell className="text-center">{(currentPricing as any).targetProfit}</TableCell>
+                        <>
+                          <TableCell className="text-center">{(currentPricing as any).step1.targetProfit}</TableCell>
+                          <TableCell className="text-center text-muted-foreground">N/A</TableCell>
+                        </>
                       ) : (
                         <>
                           <TableCell className="text-center">{(currentPricing as any).stage1.targetProfit}</TableCell>
@@ -319,7 +340,10 @@ export default function Landing() {
                         </div>
                       </TableCell>
                       {challengeType === "1-step" ? (
-                        <TableCell className="text-center">{(currentPricing as any).maxLossDay}</TableCell>
+                        <>
+                          <TableCell className="text-center">{(currentPricing as any).step1.maxLossDay}</TableCell>
+                          <TableCell className="text-center">{(currentPricing as any).funded.maxLossDay}</TableCell>
+                        </>
                       ) : (
                         <>
                           <TableCell className="text-center">{(currentPricing as any).stage1.maxLossDay}</TableCell>
@@ -336,7 +360,10 @@ export default function Landing() {
                         </div>
                       </TableCell>
                       {challengeType === "1-step" ? (
-                        <TableCell className="text-center">{(currentPricing as any).maxDrawdown}</TableCell>
+                        <>
+                          <TableCell className="text-center">{(currentPricing as any).step1.maxDrawdown}</TableCell>
+                          <TableCell className="text-center">{(currentPricing as any).funded.maxDrawdown}</TableCell>
+                        </>
                       ) : (
                         <>
                           <TableCell className="text-center">{(currentPricing as any).stage1.maxDrawdown}</TableCell>
@@ -353,7 +380,10 @@ export default function Landing() {
                         </div>
                       </TableCell>
                       {challengeType === "1-step" ? (
-                        <TableCell className="text-center">{(currentPricing as any).minDays}</TableCell>
+                        <>
+                          <TableCell className="text-center">{(currentPricing as any).step1.minDays}</TableCell>
+                          <TableCell className="text-center text-muted-foreground">N/A</TableCell>
+                        </>
                       ) : (
                         <>
                           <TableCell className="text-center">{(currentPricing as any).stage1.minDays}</TableCell>
@@ -370,7 +400,10 @@ export default function Landing() {
                         </div>
                       </TableCell>
                       {challengeType === "1-step" ? (
-                        <TableCell className="text-center text-muted-foreground">{currentPricing.tradingPeriod}</TableCell>
+                        <>
+                          <TableCell className="text-center text-muted-foreground">{currentPricing.tradingPeriod}</TableCell>
+                          <TableCell className="text-center text-muted-foreground">{currentPricing.tradingPeriod}</TableCell>
+                        </>
                       ) : (
                         <>
                           <TableCell className="text-center text-muted-foreground">{currentPricing.tradingPeriod}</TableCell>
@@ -387,7 +420,10 @@ export default function Landing() {
                         </div>
                       </TableCell>
                       {challengeType === "1-step" ? (
-                        <TableCell className="text-center">{currentPricing.maxLeverage}</TableCell>
+                        <>
+                          <TableCell className="text-center">{currentPricing.maxLeverage}</TableCell>
+                          <TableCell className="text-center">{currentPricing.maxLeverage}</TableCell>
+                        </>
                       ) : (
                         <>
                           <TableCell className="text-center">{currentPricing.maxLeverage}</TableCell>
