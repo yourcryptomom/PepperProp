@@ -1,0 +1,93 @@
+Refine the Trader Dashboard UI to closely replicate a clean, modern crypto prop firm dashboard similar to high-end fintech products (Bybit-style, calm, professional).
+
+FOCUS: Trader Dashboard AFTER challenge purchase.
+
+DESIGN GOALS
+- Extremely clean
+- Calm, neutral colors
+- Clear visual hierarchy
+- No clutter, no unnecessary data
+- Focus on challenge progress and rule transparency
+
+LAYOUT REQUIREMENTS
+- Two-column layout:
+  - Left column (~70% width): Progress + chart + rules
+  - Right column (~30% width): KPI summary + status
+- Use large rounded cards with soft shadows
+- Light gradient or soft background for hero sections
+- Consistent spacing and typography
+
+TOP HERO SECTION
+- Large card showing:
+  - Account type (e.g., Starter)
+  - Account ID
+  - Account balance badge
+  - CTA button: “Proceed to Trade”
+- Include a subtle illustration or abstract graphic (optional, placeholder ok)
+
+MAIN PROGRESS SECTION (LEFT)
+- Header: Stage name (Stage 1 / Stage 2 / Funded)
+- Large equity value displayed prominently
+- Equity curve chart:
+  - Single line chart (no candlesticks)
+  - Green line = equity
+  - Horizontal green line = profit target
+  - Horizontal red line = max loss
+  - Minimal grid, no chart clutter
+- Time range selector (e.g., 7D)
+
+RIGHT COLUMN – KPI CARDS
+Display 4 separate cards:
+- Unrealized Profit (with %)
+- Realized Profit (with %)
+- Equity
+- Balance
+Each card:
+- Soft background
+- Icon
+- Clear color coding (green/red only for values)
+
+STATUS CARD
+- Challenge status (Live / Not Active / Failed)
+- Last update timestamp
+- Start date
+- End date
+- Neutral, factual tone
+
+CRITERIA / RULES TABLE
+- Section titled “Criteria”
+- Columns:
+  - Stage 1
+  - Stage 2
+  - Funded
+- Rows:
+  - Account Type
+  - Initial Balance
+  - Challenge Leverage
+  - Trading Period
+  - Minimum Trading Days (with progress bar)
+  - Maximum Daily Loss (with progress bar)
+  - Maximum Loss (with progress bar)
+  - Profit Target (with progress bar)
+- Progress bars should visually indicate how close the trader is to each rule limit
+
+FAILURE / STATUS MESSAGE
+- Bottom banner message:
+  - Soft warning style (not aggressive red)
+  - Clear text explaining current state (e.g. challenge failed)
+  - No modal popups
+
+INTERACTION RULES
+- This dashboard is READ-ONLY
+- No trading actions here
+- Trading happens only in /terminal
+- Dashboard should feel informative, not stressful
+
+IMPLEMENTATION NOTES
+- Use TailwindCSS for spacing, typography, colors
+- Prefer neutral beige/gray palette with green/red accents
+- Ensure mobile responsiveness
+- Use seeded demo data for all values
+- Match visual hierarchy exactly, even if logic is mocked
+
+Do not redesign functionality. This task is primarily about UI/UX refinement and visual clarity.
