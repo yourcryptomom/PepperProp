@@ -13,28 +13,29 @@ import {
   Target,
   Trophy,
   HelpCircle,
+  CheckCircle,
 } from "lucide-react";
 
 const features = [
   {
-    icon: TrendingUp,
-    title: "Simulated Trading",
-    description: "Trade crypto derivatives with up to 5x leverage in a risk-free environment.",
-  },
-  {
-    icon: Shield,
-    title: "Risk Management",
-    description: "Built-in daily loss limits and drawdown protection to keep you disciplined.",
-  },
-  {
-    icon: DollarSign,
-    title: "Funded Accounts",
-    description: "Pass the challenge and trade with our capital. Keep up to 80% of profits.",
-  },
-  {
     icon: Zap,
     title: "Instant Payouts",
     description: "Request payouts anytime. Receive funds within 24 hours via crypto.",
+  },
+  {
+    icon: Shield,
+    title: "Trader-Friendly Rules",
+    description: "Trade freely without worrying about consistency rules, profit caps, or limitations on your trading style.",
+  },
+  {
+    icon: CheckCircle,
+    title: "Trusted & Transparent",
+    description: "Built for traders by traders. No hidden rules, no shady disqualifications, or profit caps. Profits get rewarded.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Best Trading Environment",
+    description: "Liquidity from tier-1 centralized exchanges. Tight spreads with deep order book liquidity.",
   },
 ];
 
