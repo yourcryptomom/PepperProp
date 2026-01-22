@@ -55,18 +55,18 @@ const accountSizes = [
 // Pricing data based on challenge type and account size
 const pricingData = {
   "1-step": {
-    5000: { price: 49, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
-    10000: { price: 99, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
-    25000: { price: 199, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
-    50000: { price: 349, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
-    100000: { price: 599, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    5000: { price: 98, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    10000: { price: 198, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    25000: { price: 398, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    50000: { price: 698, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    100000: { price: 1198, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
   },
   "2-step": {
-    5000: { price: 79, stage1: { targetProfit: "8%", maxLossDay: "5%", maxDrawdown: "10%", minDays: 5 }, stage2: { targetProfit: "6%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 5 }, funded: { targetProfit: "N/A", maxLossDay: "5%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
-    10000: { price: 149, stage1: { targetProfit: "8%", maxLossDay: "5%", maxDrawdown: "10%", minDays: 5 }, stage2: { targetProfit: "6%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 5 }, funded: { targetProfit: "N/A", maxLossDay: "5%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
-    25000: { price: 299, stage1: { targetProfit: "8%", maxLossDay: "5%", maxDrawdown: "10%", minDays: 5 }, stage2: { targetProfit: "6%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 5 }, funded: { targetProfit: "N/A", maxLossDay: "5%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
-    50000: { price: 499, stage1: { targetProfit: "8%", maxLossDay: "5%", maxDrawdown: "10%", minDays: 5 }, stage2: { targetProfit: "6%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 5 }, funded: { targetProfit: "N/A", maxLossDay: "5%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
-    100000: { price: 899, stage1: { targetProfit: "8%", maxLossDay: "5%", maxDrawdown: "10%", minDays: 5 }, stage2: { targetProfit: "6%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 5 }, funded: { targetProfit: "N/A", maxLossDay: "5%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    5000: { price: 49, stage1: { targetProfit: "10%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 5 }, stage2: { targetProfit: "15%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 3 }, funded: { targetProfit: "90-10", maxLossDay: "5%", maxDrawdown: "10%", minDays: "Daily" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    10000: { price: 99, stage1: { targetProfit: "10%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 5 }, stage2: { targetProfit: "15%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 3 }, funded: { targetProfit: "90-10", maxLossDay: "5%", maxDrawdown: "10%", minDays: "Daily" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    25000: { price: 249, stage1: { targetProfit: "10%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 5 }, stage2: { targetProfit: "15%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 3 }, funded: { targetProfit: "90-10", maxLossDay: "5%", maxDrawdown: "10%", minDays: "Daily" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    50000: { price: 399, stage1: { targetProfit: "10%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 5 }, stage2: { targetProfit: "15%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 3 }, funded: { targetProfit: "90-10", maxLossDay: "5%", maxDrawdown: "10%", minDays: "Daily" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    100000: { price: 799, stage1: { targetProfit: "10%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 5 }, stage2: { targetProfit: "15%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 3 }, funded: { targetProfit: "90-10", maxLossDay: "5%", maxDrawdown: "10%", minDays: "Daily" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
   },
 };
 
@@ -328,7 +328,7 @@ export default function Landing() {
                         <>
                           <TableCell className="text-center">{(currentPricing as any).stage1.targetProfit}</TableCell>
                           <TableCell className="text-center">{(currentPricing as any).stage2.targetProfit}</TableCell>
-                          <TableCell className="text-center text-muted-foreground">N/A</TableCell>
+                          <TableCell className="text-center">{(currentPricing as any).funded.targetProfit}</TableCell>
                         </>
                       )}
                     </TableRow>
@@ -388,7 +388,7 @@ export default function Landing() {
                         <>
                           <TableCell className="text-center">{(currentPricing as any).stage1.minDays}</TableCell>
                           <TableCell className="text-center">{(currentPricing as any).stage2.minDays}</TableCell>
-                          <TableCell className="text-center text-muted-foreground">N/A</TableCell>
+                          <TableCell className="text-center">{(currentPricing as any).funded.minDays}</TableCell>
                         </>
                       )}
                     </TableRow>
