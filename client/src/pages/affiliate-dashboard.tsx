@@ -137,7 +137,7 @@ export default function AffiliateDashboard() {
               <span className="text-sm text-muted-foreground">Pending</span>
               <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
             </div>
-            <p className="text-2xl font-bold font-mono text-primary">${summary.pendingCommissions}</p>
+            <p className="text-2xl font-bold font-mono text-gradient">${summary.pendingCommissions}</p>
           </CardContent>
         </Card>
         

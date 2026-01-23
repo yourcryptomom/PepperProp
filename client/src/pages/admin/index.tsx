@@ -98,7 +98,7 @@ export default function AdminOverview() {
               <span className="text-sm text-muted-foreground">Pending Payouts</span>
               <DollarSign className="h-4 w-4 text-muted-foreground" />
             </div>
-            <p className="text-2xl font-bold font-mono text-primary">${stats.pendingPayouts.toLocaleString()}</p>
+            <p className="text-2xl font-bold font-mono text-gradient">${stats.pendingPayouts.toLocaleString()}</p>
             <p className="text-xs text-muted-foreground">Awaiting processing</p>
           </CardContent>
         </Card>

@@ -252,7 +252,7 @@ export default function Dashboard() {
             <div className="flex items-center gap-4">
               <div className="text-right">
                 <p className="text-sm text-muted-foreground">Account Balance</p>
-                <p className="text-3xl font-bold font-mono text-primary">
+                <p className="text-3xl font-bold font-mono text-gradient">
                   ${account.currentBalance.toLocaleString()}
                 </p>
               </div>

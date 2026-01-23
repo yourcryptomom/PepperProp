@@ -280,7 +280,7 @@
 
 /* Glow effects for trading platform */
 .glow-primary {
-  box-shadow: 0 0 20px hsl(45 100% 51% / 0.3);
+  box-shadow: 0 0 20px hsl(142 71% 45% / 0.3);
 }
 
 .glow-profit {
@@ -289,4 +289,37 @@
 
 .glow-loss {
   box-shadow: 0 0 15px hsl(0 72% 51% / 0.3);
+}
+
+/* Gradient text utility */
+.text-gradient {
+  background: linear-gradient(90deg, hsl(142 71% 45%), hsl(0 72% 51%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gradient button styles */
+.btn-gradient {
+  background: linear-gradient(90deg, hsl(142 71% 45%), hsl(0 72% 51%));
+  background-size: 100% 100%;
+  transition: background-size 0.3s ease, background-position 0.3s ease;
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(90deg, hsl(142 71% 45%), hsl(0 72% 51%), hsl(142 71% 45%));
+  background-size: 200% 100%;
+  animation: gradient-shift 1.5s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }

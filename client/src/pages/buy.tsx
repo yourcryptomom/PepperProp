@@ -161,7 +161,7 @@ export default function Buy() {
               
               <div className="flex justify-between font-medium text-lg">
                 <span>Total</span>
-                <span className="text-primary">${plan.price}</span>
+                <span className="text-gradient">${plan.price}</span>
               </div>
             </CardContent>
           </Card>

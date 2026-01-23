@@ -98,7 +98,7 @@ export default function Landing() {
             
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
               Show your skill.{" "}
-              <span className="text-primary">Get Funded.</span>
+              <span className="text-gradient">Get Funded.</span>
               <br />
               Make profits at 0 risk.
             </h1>
@@ -142,7 +142,7 @@ export default function Landing() {
           <div className="grid grid-cols-3 gap-8">
             {stats.map((stat) => (
               <div key={stat.label} className="text-center" data-testid={`stat-${stat.label.toLowerCase().replace(/\s/g, '-')}`}>
-                <p className="text-3xl md:text-4xl font-bold text-primary mb-1">
+                <p className="text-3xl md:text-4xl font-bold text-gradient mb-1">
                   {stat.value}
                 </p>
                 <p className="text-sm text-muted-foreground">{stat.label}</p>
