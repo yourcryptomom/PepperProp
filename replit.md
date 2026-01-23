@@ -1,8 +1,8 @@
-# PropFi - Crypto Prop Trading Platform
+# PepperProp - Crypto Prop Trading Platform
 
 ## Overview
 
-PropFi is a full-stack crypto prop trading platform MVP where traders can purchase challenge accounts ($5K-$100K), trade crypto derivatives with leverage (up to 5x), track their progress against profit targets and risk limits, pass challenges to receive funded accounts, and request payouts.
+PepperProp is a full-stack crypto prop trading platform MVP where traders can purchase challenge accounts ($5K-$100K), trade crypto derivatives with leverage (up to 5x), track their progress against profit targets and risk limits, pass challenges to receive funded accounts, and request payouts.
 
 ## Project Architecture
 

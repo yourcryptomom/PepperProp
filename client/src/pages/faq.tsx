@@ -13,8 +13,8 @@ const faqs = [
     category: "Getting Started",
     questions: [
       {
-        q: "What is PropFi?",
-        a: "PropFi is a crypto prop trading platform that allows traders to prove their skills and trade with funded accounts. Pass our challenge and you can trade with capital from $5,000 to $100,000.",
+        q: "What is PepperProp?",
+        a: "PepperProp is a crypto prop trading platform that allows traders to prove their skills and trade with funded accounts. Pass our challenge and you can trade with capital from $5,000 to $100,000.",
       },
       {
         q: "How do I get started?",
@@ -111,7 +111,7 @@ export default function FAQ() {
           </Badge>
           <h1 className="text-4xl font-bold mb-4">Frequently Asked Questions</h1>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Find answers to common questions about PropFi, our challenges, and the funded trading program.
+            Find answers to common questions about PepperProp, our challenges, and the funded trading program.
           </p>
         </div>
         

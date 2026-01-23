@@ -81,6 +81,8 @@ export default {
           busy: "rgb(239 68 68)",
           offline: "rgb(156 163 175)",
         },
+        profit: "hsl(142 71% 45%)",
+        loss: "hsl(0 72% 51%)",
       },
       fontFamily: {
         sans: ["var(--font-sans)"],

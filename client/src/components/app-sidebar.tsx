@@ -74,10 +74,10 @@ export function AppSidebar() {
     <Sidebar className="border-r border-sidebar-border">
       <SidebarHeader className="p-4 border-b border-sidebar-border">
         <Link href="/" className="flex items-center gap-2" data-testid="link-logo">
-          <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
-            <DollarSign className="h-5 w-5 text-primary-foreground" />
+          <div className="w-8 h-8 rounded-md bg-gradient-to-r from-profit to-loss flex items-center justify-center">
+            <DollarSign className="h-5 w-5 text-white" />
           </div>
-          <span className="font-bold text-lg">PropFi</span>
+          <span className="font-bold text-lg">PepperProp</span>
         </Link>
       </SidebarHeader>
       

@@ -57,7 +57,7 @@ export default function Register() {
     
     toast({
       title: "Account created!",
-      description: "Welcome to PropFi. Let's get you funded!",
+      description: "Welcome to PepperProp. Let's get you funded!",
     });
     
     setIsLoading(false);
@@ -68,11 +68,11 @@ export default function Register() {
     <div className="min-h-screen flex items-center justify-center py-12 px-4">
       <Card className="w-full max-w-md" data-testid="card-register">
         <CardHeader className="text-center">
-          <div className="w-12 h-12 rounded-lg bg-primary flex items-center justify-center mx-auto mb-4">
-            <DollarSign className="h-6 w-6 text-primary-foreground" />
+          <div className="w-12 h-12 rounded-lg bg-gradient-to-r from-profit to-loss flex items-center justify-center mx-auto mb-4">
+            <DollarSign className="h-6 w-6 text-white" />
           </div>
           <CardTitle className="text-2xl">Create Account</CardTitle>
-          <CardDescription>Join PropFi and start your trading journey</CardDescription>
+          <CardDescription>Join PepperProp and start your trading journey</CardDescription>
         </CardHeader>
         
         <CardContent className="space-y-4">

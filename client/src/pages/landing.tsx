@@ -156,7 +156,7 @@ export default function Landing() {
       <section className="py-20" id="features">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Why Choose PropFi?</h2>
+            <h2 className="text-3xl font-bold mb-4">Why Choose PepperProp?</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               We provide everything you need to become a successful funded trader.
             </p>
@@ -166,8 +166,8 @@ export default function Landing() {
             {features.map((feature) => (
               <Card key={feature.title} className="hover-elevate" data-testid={`card-feature-${feature.title.toLowerCase().replace(/\s/g, '-')}`}>
                 <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                    <feature.icon className="h-6 w-6 text-primary" />
+                  <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-profit/20 to-loss/20 flex items-center justify-center mb-4">
+                    <feature.icon className="h-6 w-6 text-profit" />
                   </div>
                   <h3 className="font-semibold mb-2">{feature.title}</h3>
                   <p className="text-sm text-muted-foreground">{feature.description}</p>
@@ -190,10 +190,10 @@ export default function Landing() {
           
           <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             <div className="text-center" data-testid="step-1">
-              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                <Target className="h-8 w-8 text-primary" />
+              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-profit/20 to-loss/20 flex items-center justify-center mx-auto mb-4">
+                <Target className="h-8 w-8 text-profit" />
               </div>
-              <div className="text-sm text-primary font-medium mb-2">Step 1</div>
+              <div className="text-sm text-profit font-medium mb-2">Step 1</div>
               <h3 className="font-semibold mb-2">Choose Your Challenge</h3>
               <p className="text-sm text-muted-foreground">
                 Select an account size from $5K to $100K and complete your purchase.
@@ -201,10 +201,10 @@ export default function Landing() {
             </div>
             
             <div className="text-center" data-testid="step-2">
-              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                <TrendingUp className="h-8 w-8 text-primary" />
+              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-profit/20 to-loss/20 flex items-center justify-center mx-auto mb-4">
+                <TrendingUp className="h-8 w-8 text-profit" />
               </div>
-              <div className="text-sm text-primary font-medium mb-2">Step 2</div>
+              <div className="text-sm text-profit font-medium mb-2">Step 2</div>
               <h3 className="font-semibold mb-2">Pass the Challenge</h3>
               <p className="text-sm text-muted-foreground">
                 Hit the profit target while staying within risk limits over 5+ trading days.
@@ -212,10 +212,10 @@ export default function Landing() {
             </div>
             
             <div className="text-center" data-testid="step-3">
-              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                <DollarSign className="h-8 w-8 text-primary" />
+              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-profit/20 to-loss/20 flex items-center justify-center mx-auto mb-4">
+                <DollarSign className="h-8 w-8 text-profit" />
               </div>
-              <div className="text-sm text-primary font-medium mb-2">Step 3</div>
+              <div className="text-sm text-profit font-medium mb-2">Step 3</div>
               <h3 className="font-semibold mb-2">Get Funded</h3>
               <p className="text-sm text-muted-foreground">
                 Trade with our capital and keep up to 80% of your profits.
@@ -292,10 +292,10 @@ export default function Landing() {
                     <TableRow className="border-border">
                       <TableHead className="w-[200px]">
                         <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded bg-primary flex items-center justify-center">
-                            <DollarSign className="h-4 w-4 text-primary-foreground" />
+                          <div className="w-6 h-6 rounded bg-gradient-to-r from-profit to-loss flex items-center justify-center">
+                            <DollarSign className="h-4 w-4 text-white" />
                           </div>
-                          <span className="font-bold">PropFi</span>
+                          <span className="font-bold">PepperProp</span>
                         </div>
                       </TableHead>
                       {challengeType === "1-step" ? (
@@ -496,13 +496,13 @@ export default function Landing() {
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded bg-primary flex items-center justify-center">
-                <DollarSign className="h-4 w-4 text-primary-foreground" />
+              <div className="w-6 h-6 rounded bg-gradient-to-r from-profit to-loss flex items-center justify-center">
+                <DollarSign className="h-4 w-4 text-white" />
               </div>
-              <span className="font-semibold">PropFi</span>
+              <span className="font-semibold">PepperProp</span>
             </div>
             <p className="text-sm text-muted-foreground">
-              © 2024 PropFi. This is a demo platform for demonstration purposes only.
+              © 2024 PepperProp. This is a demo platform for demonstration purposes only.
             </p>
             <div className="flex items-center gap-4">
               <Link href="/faq" className="text-sm text-muted-foreground hover:text-foreground">

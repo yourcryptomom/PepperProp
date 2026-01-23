@@ -26,8 +26,8 @@ const posts = [
   },
   {
     id: 3,
-    title: "How to Pass Your PropFi Challenge: Tips from Funded Traders",
-    excerpt: "Real advice from traders who have successfully passed the PropFi challenge and are now trading with funded accounts.",
+    title: "How to Pass Your PepperProp Challenge: Tips from Funded Traders",
+    excerpt: "Real advice from traders who have successfully passed the PepperProp challenge and are now trading with funded accounts.",
     category: "Success Stories",
     author: "Mike Thompson",
     date: "Jan 10, 2024",

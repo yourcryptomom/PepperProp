@@ -71,11 +71,11 @@ export default function Login() {
     <div className="min-h-screen flex items-center justify-center py-12 px-4">
       <Card className="w-full max-w-md" data-testid="card-login">
         <CardHeader className="text-center">
-          <div className="w-12 h-12 rounded-lg bg-primary flex items-center justify-center mx-auto mb-4">
-            <DollarSign className="h-6 w-6 text-primary-foreground" />
+          <div className="w-12 h-12 rounded-lg bg-gradient-to-r from-profit to-loss flex items-center justify-center mx-auto mb-4">
+            <DollarSign className="h-6 w-6 text-white" />
           </div>
           <CardTitle className="text-2xl">Welcome Back</CardTitle>
-          <CardDescription>Sign in to your PropFi account</CardDescription>
+          <CardDescription>Sign in to your PepperProp account</CardDescription>
         </CardHeader>
         
         <CardContent>
