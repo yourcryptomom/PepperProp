@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import pepperImage from "@/assets/images/pepper.png";
 import {
   ArrowRight,
   TrendingUp,
@@ -236,8 +237,32 @@ export default function Landing() {
         </div>
       </section>
       
-      {/* SECTION 3: Why Choose PepperProp */}
-      <section className="py-20" id="why">
+      {/* SECTION 3: About Us */}
+      <section className="py-20" id="about">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto">
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="flex justify-center">
+                <img 
+                  src={pepperImage} 
+                  alt="PepperProp Mascot" 
+                  className="w-64 h-64 md:w-80 md:h-80 object-contain"
+                  data-testid="image-pepper"
+                />
+              </div>
+              <div>
+                <h2 className="text-3xl font-bold mb-6">About Us</h2>
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  PepperProp brings discipline, professionalism and education to the young and volatile industry of crypto. Put "Rekt" behind you, become a systematic, constantly profitable trader with PepperProp.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      {/* SECTION 4: Why Choose PepperProp */}
+      <section className="py-20 bg-muted/30" id="why">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4">Why Choose PepperProp?</h2>
