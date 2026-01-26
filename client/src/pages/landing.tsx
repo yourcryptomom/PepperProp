@@ -591,7 +591,7 @@ export default function Landing() {
                 box.id === "referral" ? (
                   <Card
                     key={box.id}
-                    className="cursor-pointer hover-elevate transition-transform duration-200 hover:scale-[1.02] overflow-hidden"
+                    className="cursor-pointer hover-elevate transition-transform duration-200 hover:scale-[1.02] overflow-hidden aspect-square"
                     onClick={() => scrollToSection(box.href)}
                     data-testid={`ecosystem-${box.id}`}
                     style={{
@@ -600,10 +600,7 @@ export default function Landing() {
                       backgroundPosition: 'center',
                     }}
                   >
-                    <CardContent className="p-6 flex flex-col justify-start h-full">
-                      <div className="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center mb-3">
-                        <box.icon className="h-5 w-5 text-white" />
-                      </div>
+                    <CardContent className="p-6">
                       <h3 className="font-semibold mb-1 text-white">{box.title}</h3>
                       <p className="text-sm text-white/80">{box.description}</p>
                     </CardContent>
@@ -611,14 +608,11 @@ export default function Landing() {
                 ) : (
                   <Card
                     key={box.id}
-                    className="cursor-pointer hover-elevate transition-transform duration-200 hover:scale-[1.02]"
+                    className="cursor-pointer hover-elevate transition-transform duration-200 hover:scale-[1.02] aspect-square"
                     onClick={() => scrollToSection(box.href)}
                     data-testid={`ecosystem-${box.id}`}
                   >
                     <CardContent className="p-6">
-                      <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
-                        <box.icon className="h-5 w-5 text-primary" />
-                      </div>
                       <h3 className="font-semibold mb-1">{box.title}</h3>
                       <p className="text-sm text-muted-foreground">{box.description}</p>
                     </CardContent>
