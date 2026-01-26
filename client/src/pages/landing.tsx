@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import pepperImage from "@/assets/images/pepper.png";
 import heroImage from "@assets/ChatGPT_Image_Jan_26,_2026,_11_31_33_AM_(1)_1769399777038.png";
-import academyBg from "@assets/Academy_(1)_1769403316248.png";
+import academyBg from "@/assets/images/academy-bg.png";
 import {
   ArrowRight,
   TrendingUp,
