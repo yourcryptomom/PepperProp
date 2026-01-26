@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import pepperImage from "@/assets/images/pepper.png";
-import heroImage from "@assets/ChatGPT_Image_Jan_26,_2026,_11_31_33_AM_1769399526461.png";
+import heroImage from "@assets/ChatGPT_Image_Jan_26,_2026,_11_31_33_AM_(1)_1769399777038.png";
 import {
   ArrowRight,
   TrendingUp,
@@ -196,7 +196,7 @@ export default function Landing() {
               <ArrowRight className="h-5 w-5 ml-2" />
             </Button>
             
-            <div className="mt-12">
+            <div className="mt-12 -mb-16">
               <img 
                 src={heroImage} 
                 alt="Trading platform showing $100K funding opportunity" 
@@ -209,7 +209,7 @@ export default function Landing() {
       </section>
       
       {/* SECTION 2: Directory */}
-      <section className="py-12 bg-card border-y border-border" id="directory">
+      <section className="py-4 bg-card border-y border-border" id="directory">
         <div className="container mx-auto px-4">
           <div className="flex flex-wrap justify-center gap-4 md:gap-6">
             {directoryItems.map((item) => 
