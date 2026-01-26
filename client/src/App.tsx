@@ -18,7 +18,7 @@ import Buy from "@/pages/buy";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import FAQ from "@/pages/faq";
-import Blog from "@/pages/blog";
+import Academy from "@/pages/academy";
 import Terminal from "@/pages/terminal";
 import Dashboard from "@/pages/dashboard";
 import Account from "@/pages/account";
@@ -41,7 +41,7 @@ function Router() {
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       <Route path="/faq" component={FAQ} />
-      <Route path="/blog" component={Blog} />
+      <Route path="/academy" component={Academy} />
       
       {/* Trader Routes */}
       <Route path="/terminal" component={Terminal} />

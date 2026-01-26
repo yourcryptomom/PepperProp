@@ -27,13 +27,13 @@ import {
 } from "lucide-react";
 
 const directoryItems = [
-  { icon: Users, label: "About Us", href: "#about" },
-  { icon: Shield, label: "Why PepperProp", href: "#why" },
-  { icon: Target, label: "Challenges", href: "#challenges" },
-  { icon: Gift, label: "Affiliates", href: "#affiliates" },
-  { icon: BookOpen, label: "Learn", href: "#academy" },
-  { icon: Users, label: "Referral Program", href: "#referral" },
-  { icon: Trophy, label: "Win", href: "#community" },
+  { icon: Users, label: "About Us", href: "#about", isPage: false },
+  { icon: Shield, label: "Why PepperProp", href: "#why", isPage: false },
+  { icon: Target, label: "Challenges", href: "#challenges", isPage: false },
+  { icon: Gift, label: "Affiliates", href: "#affiliates", isPage: false },
+  { icon: BookOpen, label: "Learn", href: "/academy", isPage: true },
+  { icon: Users, label: "Referral Program", href: "#referral", isPage: false },
+  { icon: Trophy, label: "Win", href: "#community", isPage: false },
 ];
 
 const whyFeatures = [
@@ -201,20 +201,37 @@ export default function Landing() {
       <section className="py-12 bg-card border-y border-border" id="directory">
         <div className="container mx-auto px-4">
           <div className="flex flex-wrap justify-center gap-4 md:gap-6">
-            {directoryItems.map((item) => (
-              <Button
-                key={item.label}
-                variant="outline"
-                onClick={() => scrollToSection(item.href)}
-                className="flex flex-col items-center gap-2 h-auto py-4 min-w-[100px]"
-                data-testid={`directory-${item.label.toLowerCase().replace(/\s/g, '-')}`}
-              >
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                  <item.icon className="h-5 w-5 text-primary" />
-                </div>
-                <span className="text-sm font-medium text-center">{item.label}</span>
-              </Button>
-            ))}
+            {directoryItems.map((item) => 
+              item.isPage ? (
+                <Button
+                  key={item.label}
+                  variant="outline"
+                  asChild
+                  className="flex flex-col items-center gap-2 h-auto py-4 min-w-[100px]"
+                  data-testid={`directory-${item.label.toLowerCase().replace(/\s/g, '-')}`}
+                >
+                  <Link href={item.href}>
+                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                      <item.icon className="h-5 w-5 text-primary" />
+                    </div>
+                    <span className="text-sm font-medium text-center">{item.label}</span>
+                  </Link>
+                </Button>
+              ) : (
+                <Button
+                  key={item.label}
+                  variant="outline"
+                  onClick={() => scrollToSection(item.href)}
+                  className="flex flex-col items-center gap-2 h-auto py-4 min-w-[100px]"
+                  data-testid={`directory-${item.label.toLowerCase().replace(/\s/g, '-')}`}
+                >
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                    <item.icon className="h-5 w-5 text-primary" />
+                  </div>
+                  <span className="text-sm font-medium text-center">{item.label}</span>
+                </Button>
+              )
+            )}
           </div>
         </div>
       </section>
@@ -504,26 +521,27 @@ export default function Landing() {
           
           <div className="max-w-4xl mx-auto">
             {/* Large Academy Box */}
-            <Card
-              className="mb-6 cursor-pointer hover-elevate"
-              onClick={() => scrollToSection("#academy")}
-              data-testid="ecosystem-academy"
-            >
-              <CardContent className="p-8">
-                <div className="flex items-start gap-4">
-                  <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <BookOpen className="h-7 w-7 text-primary" />
+            <Link href="/academy">
+              <Card
+                className="mb-6 cursor-pointer hover-elevate"
+                data-testid="ecosystem-academy"
+              >
+                <CardContent className="p-8">
+                  <div className="flex items-start gap-4">
+                    <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                      <BookOpen className="h-7 w-7 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-semibold mb-2">Academy</h3>
+                      <p className="text-muted-foreground">
+                        Learn proven trading strategies, risk management, and market analysis. 
+                        Free resources for all PepperProp traders.
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-xl font-semibold mb-2">Academy</h3>
-                    <p className="text-muted-foreground">
-                      Learn proven trading strategies, risk management, and market analysis. 
-                      Free resources for all PepperProp traders.
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </Link>
             
             {/* Smaller Boxes Grid */}
             <div className="grid md:grid-cols-3 gap-4">
@@ -706,13 +724,9 @@ export default function Landing() {
               <Link href="/faq" className="text-sm text-muted-foreground hover:text-foreground">
                 FAQ
               </Link>
-              <button
-                onClick={() => scrollToSection("#academy")}
-                className="text-sm text-muted-foreground hover:text-foreground"
-                data-testid="footer-academy"
-              >
+              <Link href="/academy" className="text-sm text-muted-foreground hover:text-foreground" data-testid="footer-academy">
                 Academy
-              </button>
+              </Link>
             </div>
           </div>
         </div>
