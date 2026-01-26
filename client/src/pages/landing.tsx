@@ -7,6 +7,7 @@ import pepperImage from "@/assets/images/pepper.png";
 import heroImage from "@assets/ChatGPT_Image_Jan_26,_2026,_11_31_33_AM_(1)_1769399777038.png";
 import academyBg from "@/assets/images/academy-bg.png";
 import referBg from "@/assets/images/refer-bg.png";
+import pepperIcon from "@/assets/images/pepper-icon.png";
 import {
   ArrowRight,
   TrendingUp,
@@ -32,7 +33,7 @@ import {
 
 const directoryItems = [
   { icon: Users, label: "About Us", href: "#about", isPage: false },
-  { icon: Shield, label: "Why PepperProp", href: "#why", isPage: false },
+  { icon: null, label: "Why Us", href: "#why", isPage: false, image: pepperIcon },
   { icon: Target, label: "Challenges", href: "#challenges", isPage: false },
   { icon: Gift, label: "Partners", href: "#affiliates", isPage: false },
   { icon: BookOpen, label: "Academy", href: "/academy", isPage: true },
@@ -225,7 +226,7 @@ export default function Landing() {
                 >
                   <Link href={item.href}>
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                      <item.icon className="h-5 w-5 text-primary" />
+                      {item.icon && <item.icon className="h-5 w-5 text-primary" />}
                     </div>
                     <span className="text-sm font-medium text-center">{item.label}</span>
                   </Link>
@@ -235,11 +236,15 @@ export default function Landing() {
                   key={item.label}
                   variant="outline"
                   onClick={() => scrollToSection(item.href)}
-                  className="flex flex-col items-center gap-2 h-auto py-4 min-w-[100px]"
+                  className={`flex flex-col items-center gap-2 h-auto py-4 ${item.image ? 'min-w-[80px]' : 'min-w-[100px]'}`}
                   data-testid={`directory-${item.label.toLowerCase().replace(/\s/g, '-')}`}
                 >
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                    <item.icon className="h-5 w-5 text-primary" />
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden">
+                    {item.image ? (
+                      <img src={item.image} alt={item.label} className="w-[110%] h-[110%] object-contain" />
+                    ) : item.icon ? (
+                      <item.icon className="h-5 w-5 text-primary" />
+                    ) : null}
                   </div>
                   <span className="text-sm font-medium text-center">{item.label}</span>
                 </Button>
