@@ -706,9 +706,13 @@ export default function Landing() {
               <Link href="/faq" className="text-sm text-muted-foreground hover:text-foreground">
                 FAQ
               </Link>
-              <Link href="/blog" className="text-sm text-muted-foreground hover:text-foreground">
-                Blog
-              </Link>
+              <button
+                onClick={() => scrollToSection("#academy")}
+                className="text-sm text-muted-foreground hover:text-foreground"
+                data-testid="footer-academy"
+              >
+                Academy
+              </button>
             </div>
           </div>
         </div>
