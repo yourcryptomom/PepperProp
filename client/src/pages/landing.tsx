@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import pepperImage from "@/assets/images/pepper.png";
 import heroImage from "@assets/ChatGPT_Image_Jan_26,_2026,_11_31_33_AM_(1)_1769399777038.png";
-import academyBg from "@assets/Academy_1769402880244.png";
+import academyBg from "@assets/Academy_(1)_1769403176176.png";
 import {
   ArrowRight,
   TrendingUp,
@@ -568,7 +568,7 @@ export default function Landing() {
                 }}
               >
                 <CardContent className="p-8">
-                  <div className="flex items-start gap-4">
+                  <div className="flex items-start gap-4 w-[70%]">
                     <div className="w-14 h-14 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
                       <BookOpen className="h-7 w-7 text-white" />
                     </div>
