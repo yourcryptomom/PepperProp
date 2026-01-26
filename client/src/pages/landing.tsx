@@ -559,7 +559,7 @@ export default function Landing() {
             {/* Large Academy Box */}
             <Link href="/academy">
               <Card
-                className="mb-6 cursor-pointer hover-elevate overflow-hidden"
+                className="mb-6 cursor-pointer hover-elevate overflow-hidden transition-transform duration-200 hover:scale-[1.02]"
                 data-testid="ecosystem-academy"
                 style={{
                   backgroundImage: `url(${academyBg})`,
@@ -589,7 +589,7 @@ export default function Landing() {
               {ecosystemBoxes.filter(b => !b.large).map((box) => (
                 <Card
                   key={box.id}
-                  className="cursor-pointer hover-elevate"
+                  className="cursor-pointer hover-elevate transition-transform duration-200 hover:scale-[1.02]"
                   onClick={() => scrollToSection(box.href)}
                   data-testid={`ecosystem-${box.id}`}
                 >
