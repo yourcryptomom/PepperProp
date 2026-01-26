@@ -35,7 +35,7 @@ const publicItems = [
   { title: "Home", url: "/", icon: Home },
   { title: "Pricing", url: "/pricing", icon: BadgeDollarSign },
   { title: "FAQ", url: "/faq", icon: HelpCircle },
-  { title: "Blog", url: "/blog", icon: FileText },
+  { title: "Academy", url: "/#academy", icon: FileText },
 ];
 
 const traderItems = [
