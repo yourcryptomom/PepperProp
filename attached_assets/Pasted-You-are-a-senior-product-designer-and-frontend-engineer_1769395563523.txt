@@ -1,0 +1,134 @@
+You are a senior product designer and frontend engineer.
+
+Design and implement a clean, calm, trust-focused landing page for a crypto prop trading platform called “PepperProp”.
+
+This is a visual + functional prototype, not production. Prioritize clarity, navigation, and readability over flashy effects.
+
+DESIGN INSPIRATION
+- Inspired by modern Russian banks (Tinkoff-style)
+- Light background, soft shadows, large spacing
+- Minimal gradients, calm yellow accent color
+- Icons are functional, not decorative
+- Overall feeling: professional, transparent, trustworthy
+
+TECH
+- React + TypeScript
+- TailwindCSS
+- Component-based layout
+- Use anchor links for navigation between sections
+
+STRUCTURE (VERY IMPORTANT)
+Build the following sections in this exact order.
+
+------------------------------------------------
+SECTION 1 — HERO
+------------------------------------------------
+- Large clear headline explaining the product in one sentence
+- Subheadline explaining benefit (funded trading, no risk)
+- Primary CTA button
+- Clean layout, no clutter
+
+------------------------------------------------
+SECTION 2 — DIRECTORY SECTION (KEY FEATURE)
+------------------------------------------------
+Create a horizontal row of clickable icon cards.
+Each icon must scroll the page to its respective section using anchor links.
+
+Icons:
+1) About Us → #about
+2) Why PepperProp → #why
+3) Challenges → #challenges
+4) Affiliates → #affiliates
+5) Learn → #academy
+6) Referral Program → #referral
+7) Win → #community
+
+Design:
+- Light background
+- Rounded icon cards
+- Subtle hover animation
+- Clear labels
+- Works well on desktop and mobile
+
+------------------------------------------------
+SECTION 3 — WHY CHOOSE PEPPERPROP (#why)
+------------------------------------------------
+- Card-based layout
+- Simple icons
+- Short, factual copy
+- Focus on trust, transparency, payouts, rules
+
+------------------------------------------------
+SECTION 4 — HOW IT WORKS (#how)
+------------------------------------------------
+- 3–4 step process
+- Each step in a card
+- Numbered steps
+- Neutral, explanatory text
+- Simple icons
+
+------------------------------------------------
+SECTION 5 — CHALLENGES (#challenges)
+------------------------------------------------
+- Light background
+- Pricing cards or comparison table
+- Clear rules summary
+- Visible CTA buttons
+
+------------------------------------------------
+SECTION 6 — DIVE DEEPER INTO PEPPERPROP (#ecosystem)
+------------------------------------------------
+Create a grid of soft “ecosystem” boxes.
+
+Layout:
+- One large primary box on top
+- Smaller boxes underneath
+
+Boxes:
+1) Academy (largest box)
+   - Leads to #academy
+   - Text: “Learn strategies and improve your trading skills”
+2) Refer a Friend
+   - Leads to #referral
+   - Text: “Invite 3 friends and get a free challenge”
+3) Vacancies
+   - Leads to #careers
+   - Text: “Join the PepperProp team”
+4) Become a Partner
+   - Leads to #partners
+   - Text: “Help us grow and shape the platform”
+
+Design:
+- Soft background
+- Rounded corners
+- Box enlarges slightly on hover (scale ~1.02)
+
+------------------------------------------------
+SECTION 7 — FAQ (#faq)
+------------------------------------------------
+- Accordion style
+- Clean typography
+- Clear spacing
+
+------------------------------------------------
+SECTION 8 — STILL GOT QUESTIONS? (#support)
+------------------------------------------------
+Two large cards:
+1) 24/7 Live Support
+2) Reviews & Community Proof
+
+------------------------------------------------
+SECTION 9 — FINAL CTA
+------------------------------------------------
+- Strong closing message
+- Phone mockup with app UI (can be static image)
+- Primary CTA button
+- Calm, confident tone (no hype)
+
+IMPORTANT
+- Use anchor scrolling for all navigation
+- Focus on visual clarity and trust
+- No real payments, no real trading logic
+- This is a design + flow prototype
+
+Deliver a polished, navigable landing page with all sections implemented.

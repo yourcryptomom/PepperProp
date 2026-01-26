@@ -1,8 +1,7 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import {
   ArrowRight,
@@ -11,49 +10,136 @@ import {
   DollarSign,
   Zap,
   Target,
-  Trophy,
   HelpCircle,
+  Users,
+  BookOpen,
+  Gift,
+  Briefcase,
+  Handshake,
+  Trophy,
+  MessageCircle,
+  Star,
+  ChevronDown,
+  ChevronUp,
+  Clock,
   CheckCircle,
+  Wallet,
 } from "lucide-react";
 
-const features = [
+const directoryItems = [
+  { icon: Users, label: "About Us", href: "#about" },
+  { icon: Shield, label: "Why PepperProp", href: "#why" },
+  { icon: Target, label: "Challenges", href: "#challenges" },
+  { icon: Gift, label: "Affiliates", href: "#affiliates" },
+  { icon: BookOpen, label: "Learn", href: "#academy" },
+  { icon: Users, label: "Referral Program", href: "#referral" },
+  { icon: Trophy, label: "Win", href: "#community" },
+];
+
+const whyFeatures = [
   {
-    icon: Zap,
+    icon: Clock,
     title: "Instant Payouts",
     description: "Request payouts anytime. Receive funds within 24 hours via crypto.",
   },
   {
     icon: Shield,
-    title: "Trader-Friendly Rules",
-    description: "Trade freely without worrying about consistency rules, profit caps, or limitations on your trading style.",
+    title: "No Hidden Rules",
+    description: "Trade freely without consistency rules, profit caps, or hidden limitations.",
   },
   {
     icon: CheckCircle,
-    title: "Trusted & Transparent",
-    description: "Built for traders by traders. No hidden rules, no shady disqualifications, or profit caps. Profits get rewarded.",
+    title: "Transparent Process",
+    description: "Clear rules from day one. No shady disqualifications or surprise terms.",
   },
   {
     icon: TrendingUp,
-    title: "Best Trading Environment",
-    description: "Liquidity from tier-1 centralized exchanges. Tight spreads with deep order book liquidity.",
+    title: "Premium Liquidity",
+    description: "Tier-1 exchange liquidity with tight spreads and deep order books.",
   },
 ];
 
-const stats = [
-  { label: "Active Traders", value: "12,500+" },
-  { label: "Total Payouts", value: "$2.4M" },
-  { label: "Avg. Payout", value: "$4,200" },
+const howItWorksSteps = [
+  {
+    step: 1,
+    title: "Choose Your Challenge",
+    description: "Select an account size from $5K to $100K. Complete a simple purchase to get started.",
+  },
+  {
+    step: 2,
+    title: "Prove Your Skills",
+    description: "Trade within the risk limits and hit the profit target over the minimum trading days.",
+  },
+  {
+    step: 3,
+    title: "Get Funded",
+    description: "Pass the challenge and receive a funded account. Keep up to 90% of your profits.",
+  },
+];
+
+const ecosystemBoxes = [
+  {
+    id: "academy",
+    title: "Academy",
+    description: "Learn strategies and improve your trading skills",
+    href: "#academy",
+    large: true,
+    icon: BookOpen,
+  },
+  {
+    id: "referral",
+    title: "Refer a Friend",
+    description: "Invite 3 friends and get a free challenge",
+    href: "#referral",
+    icon: Gift,
+  },
+  {
+    id: "careers",
+    title: "Vacancies",
+    description: "Join the PepperProp team",
+    href: "#careers",
+    icon: Briefcase,
+  },
+  {
+    id: "partners",
+    title: "Become a Partner",
+    description: "Help us grow and shape the platform",
+    href: "#partners",
+    icon: Handshake,
+  },
+];
+
+const faqItems = [
+  {
+    question: "What is PepperProp?",
+    answer: "PepperProp is a crypto prop trading platform that provides funded trading accounts to skilled traders. Pass our challenge and trade with our capital while keeping up to 90% of your profits.",
+  },
+  {
+    question: "How does the challenge work?",
+    answer: "Select a challenge account ($5K-$100K), trade within the risk limits, hit the profit target over the minimum trading days, and receive a funded account upon passing.",
+  },
+  {
+    question: "What are the risk limits?",
+    answer: "Our standard limits include a 5% daily loss limit and an 8-10% maximum drawdown. These protect both you and our capital while giving you room to trade effectively.",
+  },
+  {
+    question: "How fast are payouts?",
+    answer: "Payouts are processed within 24 hours. Once approved, funds are sent directly to your crypto wallet.",
+  },
+  {
+    question: "Can I trade any crypto?",
+    answer: "Yes, trade major cryptocurrencies including BTC, ETH, SOL, XRP, BNB, and ADA with up to 5x leverage.",
+  },
 ];
 
 const accountSizes = [
-  { size: 5000, label: "$5 000" },
-  { size: 10000, label: "$10 000" },
-  { size: 25000, label: "$25 000" },
-  { size: 50000, label: "$50 000" },
-  { size: 100000, label: "$100 000" },
+  { size: 5000, label: "$5,000" },
+  { size: 10000, label: "$10,000" },
+  { size: 25000, label: "$25,000" },
+  { size: 50000, label: "$50,000" },
+  { size: 100000, label: "$100,000" },
 ];
 
-// Pricing data based on challenge type and account size
 const pricingData = {
   "1-step": {
     5000: { price: 98, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
@@ -72,45 +158,36 @@ const pricingData = {
 };
 
 export default function Landing() {
-  const pricingRef = useRef<HTMLDivElement>(null);
   const [challengeType, setChallengeType] = useState<"1-step" | "2-step">("2-step");
   const [selectedSize, setSelectedSize] = useState<number>(5000);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   
-  const scrollToPricing = () => {
-    pricingRef.current?.scrollIntoView({ behavior: "smooth" });
+  const scrollToSection = (href: string) => {
+    const element = document.querySelector(href);
+    element?.scrollIntoView({ behavior: "smooth" });
   };
   
   const currentPricing = pricingData[challengeType][selectedSize as keyof typeof pricingData["1-step"]];
   
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden py-20 lg:py-32">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
-        
-        <div className="container mx-auto px-4 relative">
-          <div className="max-w-4xl mx-auto text-center">
-            <Badge variant="secondary" className="mb-6" data-testid="badge-hero">
-              <Trophy className="h-3 w-3 mr-1" />
-              #1 Crypto Prop Trading Platform
-            </Badge>
-            
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
-              Show your skill.{" "}
-              <span className="text-gradient">Get Funded.</span>
-              <br />
-              Make profits at 0 risk.
+    <div className="min-h-screen bg-background">
+      {/* SECTION 1: Hero */}
+      <section className="py-20 lg:py-32 bg-gradient-to-b from-muted/50 to-background">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto text-center">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
+              Trade crypto with funded capital.{" "}
+              <span className="text-gradient">Zero risk.</span>
             </h1>
             
-            <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Instant funding & Instant payouts with accounts up to $100,000.
+            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
+              Prove your trading skills, get funded up to $100,000, and keep up to 90% of your profits. 
+              No hidden fees. Instant payouts.
             </p>
             
             <Button 
               size="lg" 
-              className="glow-primary"
-              onClick={scrollToPricing}
+              onClick={() => scrollToSection("#challenges")}
               data-testid="button-get-funded"
             >
               Get Funded
@@ -120,54 +197,44 @@ export default function Landing() {
         </div>
       </section>
       
-      {/* Trustpilot Badge */}
-      <div className="flex items-center justify-center gap-3 py-6 bg-background" data-testid="trustpilot-badge">
-        <span className="text-lg font-semibold">Excellent</span>
-        <div className="flex gap-0.5">
-          {[1, 2, 3, 4, 5].map((star) => (
-            <div key={star} className="w-6 h-6 bg-[#00b67a] flex items-center justify-center">
-              <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-              </svg>
-            </div>
-          ))}
-        </div>
-        <span className="text-sm text-muted-foreground">840 reviews on</span>
-        <span className="font-semibold">Trustpilot</span>
-      </div>
-      
-      {/* Stats Section */}
-      <section className="py-12 border-y border-border bg-card/50">
+      {/* SECTION 2: Directory */}
+      <section className="py-12 bg-card border-y border-border" id="directory">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-3 gap-8">
-            {stats.map((stat) => (
-              <div key={stat.label} className="text-center" data-testid={`stat-${stat.label.toLowerCase().replace(/\s/g, '-')}`}>
-                <p className="text-3xl md:text-4xl font-bold text-gradient mb-1">
-                  {stat.value}
-                </p>
-                <p className="text-sm text-muted-foreground">{stat.label}</p>
-              </div>
+          <div className="flex flex-wrap justify-center gap-4 md:gap-6">
+            {directoryItems.map((item) => (
+              <Button
+                key={item.label}
+                variant="outline"
+                onClick={() => scrollToSection(item.href)}
+                className="flex flex-col items-center gap-2 h-auto py-4 min-w-[100px]"
+                data-testid={`directory-${item.label.toLowerCase().replace(/\s/g, '-')}`}
+              >
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                  <item.icon className="h-5 w-5 text-primary" />
+                </div>
+                <span className="text-sm font-medium text-center">{item.label}</span>
+              </Button>
             ))}
           </div>
         </div>
       </section>
       
-      {/* Features Section */}
-      <section className="py-20" id="features">
+      {/* SECTION 3: Why Choose PepperProp */}
+      <section className="py-20" id="why">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4">Why Choose PepperProp?</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              We provide everything you need to become a successful funded trader.
+            <p className="text-muted-foreground max-w-xl mx-auto">
+              Built by traders, for traders. We focus on transparency, fair rules, and fast payouts.
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map((feature) => (
-              <Card key={feature.title} className="hover-elevate" data-testid={`card-feature-${feature.title.toLowerCase().replace(/\s/g, '-')}`}>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+            {whyFeatures.map((feature) => (
+              <Card key={feature.title} className="hover-elevate" data-testid={`why-${feature.title.toLowerCase().replace(/\s/g, '-')}`}>
                 <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-profit/20 to-loss/20 flex items-center justify-center mb-4">
-                    <feature.icon className="h-6 w-6 text-profit" />
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                    <feature.icon className="h-6 w-6 text-primary" />
                   </div>
                   <h3 className="font-semibold mb-2">{feature.title}</h3>
                   <p className="text-sm text-muted-foreground">{feature.description}</p>
@@ -178,108 +245,81 @@ export default function Landing() {
         </div>
       </section>
       
-      {/* How It Works */}
-      <section className="py-20 bg-card/50" id="how-it-works">
+      {/* SECTION 4: How It Works */}
+      <section className="py-20 bg-muted/30" id="how">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4">How It Works</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Three simple steps to start trading with funded capital.
+            <p className="text-muted-foreground max-w-xl mx-auto">
+              Three simple steps to start trading with our capital.
             </p>
           </div>
           
           <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            <div className="text-center" data-testid="step-1">
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-profit/20 to-loss/20 flex items-center justify-center mx-auto mb-4">
-                <Target className="h-8 w-8 text-profit" />
-              </div>
-              <div className="text-sm text-profit font-medium mb-2">Step 1</div>
-              <h3 className="font-semibold mb-2">Choose Your Challenge</h3>
-              <p className="text-sm text-muted-foreground">
-                Select an account size from $5K to $100K and complete your purchase.
-              </p>
-            </div>
-            
-            <div className="text-center" data-testid="step-2">
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-profit/20 to-loss/20 flex items-center justify-center mx-auto mb-4">
-                <TrendingUp className="h-8 w-8 text-profit" />
-              </div>
-              <div className="text-sm text-profit font-medium mb-2">Step 2</div>
-              <h3 className="font-semibold mb-2">Pass the Challenge</h3>
-              <p className="text-sm text-muted-foreground">
-                Hit the profit target while staying within risk limits over 5+ trading days.
-              </p>
-            </div>
-            
-            <div className="text-center" data-testid="step-3">
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-profit/20 to-loss/20 flex items-center justify-center mx-auto mb-4">
-                <DollarSign className="h-8 w-8 text-profit" />
-              </div>
-              <div className="text-sm text-profit font-medium mb-2">Step 3</div>
-              <h3 className="font-semibold mb-2">Get Funded</h3>
-              <p className="text-sm text-muted-foreground">
-                Trade with our capital and keep up to 80% of your profits.
-              </p>
-            </div>
+            {howItWorksSteps.map((item) => (
+              <Card key={item.step} className="relative overflow-visible" data-testid={`step-${item.step}`}>
+                <div className="absolute -top-4 left-6 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm">
+                  {item.step}
+                </div>
+                <CardContent className="p-6 pt-8">
+                  <h3 className="font-semibold mb-2">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground">{item.description}</p>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
       
-      {/* Pricing Section */}
-      <section className="py-20" id="pricing" ref={pricingRef}>
+      {/* SECTION 5: Challenges / Pricing */}
+      <section className="py-20" id="challenges">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4">Choose Your Challenge</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Select your challenge type and account size to get started.
+            <p className="text-muted-foreground max-w-xl mx-auto">
+              Select your preferred challenge type and account size to get started.
             </p>
           </div>
           
           <div className="max-w-4xl mx-auto">
-            {/* Toggle A: Challenge Type */}
+            {/* Challenge Type Toggle */}
             <div className="flex justify-center mb-8">
               <div className="inline-flex rounded-full bg-muted p-1" data-testid="toggle-challenge-type">
-                <button
+                <Button
+                  variant={challengeType === "1-step" ? "default" : "ghost"}
+                  size="sm"
                   onClick={() => setChallengeType("1-step")}
-                  className={`px-8 py-3 rounded-full text-sm font-medium transition-all ${
-                    challengeType === "1-step"
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
+                  className="rounded-full"
                   data-testid="button-1-step"
                 >
                   1-Step
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant={challengeType === "2-step" ? "default" : "ghost"}
+                  size="sm"
                   onClick={() => setChallengeType("2-step")}
-                  className={`px-8 py-3 rounded-full text-sm font-medium transition-all ${
-                    challengeType === "2-step"
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
+                  className="rounded-full"
                   data-testid="button-2-step"
                 >
                   2-Step
-                </button>
+                </Button>
               </div>
             </div>
             
-            {/* Toggle B: Account Size */}
+            {/* Account Size Toggle */}
             <div className="flex justify-center mb-8">
               <div className="inline-flex flex-wrap justify-center gap-2 p-1" data-testid="toggle-account-size">
                 {accountSizes.map((account) => (
-                  <button
+                  <Button
                     key={account.size}
+                    variant={selectedSize === account.size ? "default" : "secondary"}
+                    size="sm"
                     onClick={() => setSelectedSize(account.size)}
-                    className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all ${
-                      selectedSize === account.size
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-muted text-muted-foreground hover:text-foreground"
-                    }`}
+                    className="rounded-full"
                     data-testid={`button-size-${account.size}`}
                   >
                     {account.label}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
@@ -290,24 +330,17 @@ export default function Landing() {
                 <Table>
                   <TableHeader>
                     <TableRow className="border-border">
-                      <TableHead className="w-[200px]">
-                        <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded bg-gradient-to-r from-profit to-loss flex items-center justify-center">
-                            <DollarSign className="h-4 w-4 text-white" />
-                          </div>
-                          <span className="font-bold">PepperProp</span>
-                        </div>
-                      </TableHead>
+                      <TableHead className="w-[200px]">Rule</TableHead>
                       {challengeType === "1-step" ? (
                         <>
-                          <TableHead className="text-center">STEP 1</TableHead>
-                          <TableHead className="text-center">FUNDED</TableHead>
+                          <TableHead className="text-center">Step 1</TableHead>
+                          <TableHead className="text-center">Funded</TableHead>
                         </>
                       ) : (
                         <>
-                          <TableHead className="text-center">STAGE 1</TableHead>
-                          <TableHead className="text-center">STAGE 2</TableHead>
-                          <TableHead className="text-center">FUNDED</TableHead>
+                          <TableHead className="text-center">Stage 1</TableHead>
+                          <TableHead className="text-center">Stage 2</TableHead>
+                          <TableHead className="text-center">Funded</TableHead>
                         </>
                       )}
                     </TableRow>
@@ -316,7 +349,7 @@ export default function Landing() {
                     <TableRow>
                       <TableCell className="font-medium">
                         <div className="flex items-center gap-1">
-                          Target profit
+                          Target Profit
                           <HelpCircle className="h-3 w-3 text-muted-foreground" />
                         </div>
                       </TableCell>
@@ -336,7 +369,7 @@ export default function Landing() {
                     <TableRow>
                       <TableCell className="font-medium">
                         <div className="flex items-center gap-1">
-                          Max loss per day
+                          Daily Loss Limit
                           <HelpCircle className="h-3 w-3 text-muted-foreground" />
                         </div>
                       </TableCell>
@@ -356,7 +389,7 @@ export default function Landing() {
                     <TableRow>
                       <TableCell className="font-medium">
                         <div className="flex items-center gap-1">
-                          Max drawdown
+                          Max Drawdown
                           <HelpCircle className="h-3 w-3 text-muted-foreground" />
                         </div>
                       </TableCell>
@@ -376,7 +409,7 @@ export default function Landing() {
                     <TableRow>
                       <TableCell className="font-medium">
                         <div className="flex items-center gap-1">
-                          Min. trading days
+                          Min. Trading Days
                           <HelpCircle className="h-3 w-3 text-muted-foreground" />
                         </div>
                       </TableCell>
@@ -394,12 +427,7 @@ export default function Landing() {
                       )}
                     </TableRow>
                     <TableRow>
-                      <TableCell className="font-medium">
-                        <div className="flex items-center gap-1">
-                          Trading period
-                          <HelpCircle className="h-3 w-3 text-muted-foreground" />
-                        </div>
-                      </TableCell>
+                      <TableCell className="font-medium">Trading Period</TableCell>
                       {challengeType === "1-step" ? (
                         <>
                           <TableCell className="text-center text-muted-foreground">{currentPricing.tradingPeriod}</TableCell>
@@ -414,12 +442,7 @@ export default function Landing() {
                       )}
                     </TableRow>
                     <TableRow>
-                      <TableCell className="font-medium">
-                        <div className="flex items-center gap-1">
-                          Max leverage
-                          <HelpCircle className="h-3 w-3 text-muted-foreground" />
-                        </div>
-                      </TableCell>
+                      <TableCell className="font-medium">Max Leverage</TableCell>
                       {challengeType === "1-step" ? (
                         <>
                           <TableCell className="text-center">{currentPricing.maxLeverage}</TableCell>
@@ -440,22 +463,25 @@ export default function Landing() {
             
             {/* Price Footer */}
             <Card data-testid="card-pricing-footer">
-              <CardContent className="p-4">
+              <CardContent className="p-6">
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div>
                     <p className="text-sm text-muted-foreground">Account Size</p>
-                    <p className="text-xl font-bold">${selectedSize.toLocaleString()}</p>
+                    <p className="text-2xl font-bold">${selectedSize.toLocaleString()}</p>
                   </div>
-                  <div className="flex items-center gap-4">
-                    <p className="text-3xl font-bold">${currentPricing.price}</p>
+                  <div className="flex items-center gap-6">
+                    <div className="text-right">
+                      <p className="text-sm text-muted-foreground">Price</p>
+                      <p className="text-3xl font-bold text-gradient">${currentPricing.price}</p>
+                    </div>
                     <Button 
-                      size="lg" 
-                      className="bg-primary hover:bg-primary/90"
+                      size="lg"
                       asChild
                       data-testid="button-start-now"
                     >
                       <Link href={`/buy/${selectedSize === 5000 ? '5k' : selectedSize === 10000 ? '10k' : selectedSize === 25000 ? '25k' : selectedSize === 50000 ? '50k' : '100k'}`}>
-                        Start now
+                        Start Challenge
+                        <ArrowRight className="h-5 w-5 ml-2" />
                       </Link>
                     </Button>
                   </div>
@@ -466,25 +492,197 @@ export default function Landing() {
         </div>
       </section>
       
-      {/* CTA Section */}
-      <section className="py-20 bg-card/50">
+      {/* SECTION 6: Dive Deeper / Ecosystem */}
+      <section className="py-20 bg-muted/30" id="ecosystem">
         <div className="container mx-auto px-4">
-          <Card className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border-primary/20">
-            <CardContent className="p-8 md:p-12 text-center">
-              <h2 className="text-3xl font-bold mb-4">Ready to Start Trading?</h2>
-              <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
-                Join thousands of traders who have already proven their skills and are trading with funded accounts.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button size="lg" onClick={scrollToPricing} data-testid="button-get-funded-cta">
-                  Get Funded Today
-                  <ArrowRight className="h-5 w-5 ml-2" />
-                </Button>
-                <Button asChild variant="outline" size="lg" data-testid="button-login-cta">
-                  <Link href="/login">
-                    Already have an account?
-                  </Link>
-                </Button>
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4">Dive Deeper into PepperProp</h2>
+            <p className="text-muted-foreground max-w-xl mx-auto">
+              Explore resources, programs, and opportunities to grow with us.
+            </p>
+          </div>
+          
+          <div className="max-w-4xl mx-auto">
+            {/* Large Academy Box */}
+            <Card
+              className="mb-6 cursor-pointer hover-elevate"
+              onClick={() => scrollToSection("#academy")}
+              data-testid="ecosystem-academy"
+            >
+              <CardContent className="p-8">
+                <div className="flex items-start gap-4">
+                  <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <BookOpen className="h-7 w-7 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-semibold mb-2">Academy</h3>
+                    <p className="text-muted-foreground">
+                      Learn proven trading strategies, risk management, and market analysis. 
+                      Free resources for all PepperProp traders.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            
+            {/* Smaller Boxes Grid */}
+            <div className="grid md:grid-cols-3 gap-4">
+              {ecosystemBoxes.filter(b => !b.large).map((box) => (
+                <Card
+                  key={box.id}
+                  className="cursor-pointer hover-elevate"
+                  onClick={() => scrollToSection(box.href)}
+                  data-testid={`ecosystem-${box.id}`}
+                >
+                  <CardContent className="p-6">
+                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
+                      <box.icon className="h-5 w-5 text-primary" />
+                    </div>
+                    <h3 className="font-semibold mb-1">{box.title}</h3>
+                    <p className="text-sm text-muted-foreground">{box.description}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      {/* Affiliate Section Anchor */}
+      <div id="affiliates" />
+      <div id="academy" />
+      <div id="referral" />
+      <div id="community" />
+      <div id="careers" />
+      <div id="partners" />
+      <div id="about" />
+      
+      {/* SECTION 7: FAQ */}
+      <section className="py-20" id="faq">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4">Frequently Asked Questions</h2>
+            <p className="text-muted-foreground max-w-xl mx-auto">
+              Everything you need to know about PepperProp.
+            </p>
+          </div>
+          
+          <div className="max-w-2xl mx-auto space-y-3">
+            {faqItems.map((item, index) => (
+              <Card key={index} className="overflow-visible" data-testid={`faq-${index}`}>
+                <CardContent className="p-0">
+                  <Button
+                    variant="ghost"
+                    onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                    className="w-full p-4 h-auto flex items-center justify-between text-left rounded-none"
+                    data-testid={`faq-toggle-${index}`}
+                  >
+                    <span className="font-medium">{item.question}</span>
+                    {openFaq === index ? (
+                      <ChevronUp className="h-5 w-5 text-muted-foreground flex-shrink-0" />
+                    ) : (
+                      <ChevronDown className="h-5 w-5 text-muted-foreground flex-shrink-0" />
+                    )}
+                  </Button>
+                  {openFaq === index && (
+                    <div className="px-4 pb-4">
+                      <p className="text-muted-foreground text-sm">{item.answer}</p>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+      
+      {/* SECTION 8: Still Got Questions / Support */}
+      <section className="py-20 bg-muted/30" id="support">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4">Still Got Questions?</h2>
+            <p className="text-muted-foreground max-w-xl mx-auto">
+              Our team is here to help you 24/7.
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+            <Card className="hover-elevate" data-testid="support-live">
+              <CardContent className="p-8 text-center">
+                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                  <MessageCircle className="h-8 w-8 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-2">24/7 Live Support</h3>
+                <p className="text-muted-foreground mb-4">
+                  Get instant help from our support team anytime, anywhere.
+                </p>
+                <Button variant="outline" data-testid="button-start-chat">Start Chat</Button>
+              </CardContent>
+            </Card>
+            
+            <Card className="hover-elevate" data-testid="support-reviews">
+              <CardContent className="p-8 text-center">
+                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                  <Star className="h-8 w-8 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-2">Community Reviews</h3>
+                <p className="text-muted-foreground mb-4">
+                  Join 12,500+ traders and read what they say about us.
+                </p>
+                <Button variant="outline" data-testid="button-read-reviews">Read Reviews</Button>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+      
+      {/* SECTION 9: Final CTA */}
+      <section className="py-20">
+        <div className="container mx-auto px-4">
+          <Card className="bg-card border-border max-w-4xl mx-auto">
+            <CardContent className="p-8 md:p-12">
+              <div className="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                  <h2 className="text-3xl font-bold mb-4">Ready to prove your skills?</h2>
+                  <p className="text-muted-foreground mb-6">
+                    Join thousands of funded traders. Start your challenge today and trade with up to $100,000 in capital.
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <Button size="lg" onClick={() => scrollToSection("#challenges")} data-testid="button-final-cta">
+                      Get Funded
+                      <ArrowRight className="h-5 w-5 ml-2" />
+                    </Button>
+                    <Button asChild variant="outline" size="lg" data-testid="button-login-cta">
+                      <Link href="/login">Sign In</Link>
+                    </Button>
+                  </div>
+                </div>
+                
+                {/* App Mockup */}
+                <div className="relative">
+                  <div className="bg-muted rounded-2xl p-4 shadow-xl">
+                    <div className="bg-background rounded-xl p-4 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-medium">Account Balance</span>
+                        <Wallet className="h-4 w-4 text-muted-foreground" />
+                      </div>
+                      <p className="text-2xl font-bold text-gradient">$26,500.00</p>
+                      <div className="flex items-center gap-2 text-sm text-profit">
+                        <TrendingUp className="h-4 w-4" />
+                        <span>+$1,500 today</span>
+                      </div>
+                      <div className="pt-2 border-t border-border">
+                        <div className="flex justify-between text-sm">
+                          <span className="text-muted-foreground">Profit Target</span>
+                          <span className="font-medium">65% complete</span>
+                        </div>
+                        <div className="mt-2 h-2 bg-muted rounded-full overflow-hidden">
+                          <div className="h-full w-[65%] bg-gradient-to-r from-profit to-primary rounded-full" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -496,12 +694,12 @@ export default function Landing() {
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded bg-gradient-to-r from-profit to-loss flex items-center justify-center">
-                <DollarSign className="h-4 w-4 text-white" />
+              <div className="w-6 h-6 rounded bg-primary flex items-center justify-center">
+                <DollarSign className="h-4 w-4 text-primary-foreground" />
               </div>
               <span className="font-semibold">PepperProp</span>
             </div>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-muted-foreground text-center">
               © 2024 PepperProp. This is a demo platform for demonstration purposes only.
             </p>
             <div className="flex items-center gap-4">
