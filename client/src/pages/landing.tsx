@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import pepperImage from "@/assets/images/pepper.png";
+import heroImage from "@assets/ChatGPT_Image_Jan_26,_2026,_11_31_33_AM_1769399526461.png";
 import {
   ArrowRight,
   TrendingUp,
@@ -194,6 +195,15 @@ export default function Landing() {
               Get Funded
               <ArrowRight className="h-5 w-5 ml-2" />
             </Button>
+            
+            <div className="mt-12">
+              <img 
+                src={heroImage} 
+                alt="Trading platform showing $100K funding opportunity" 
+                className="max-w-full md:max-w-2xl lg:max-w-3xl mx-auto"
+                data-testid="image-hero"
+              />
+            </div>
           </div>
         </div>
       </section>
