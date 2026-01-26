@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,10 +16,32 @@ import {
   AlertCircle,
   Upload,
   Key,
+  Users,
+  Gift,
+  Copy,
 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Account() {
   const { currentUser, demoMode } = useAppStore();
+  const { toast } = useToast();
+  
+  const referralCode = useMemo(() => "PEPPER" + Math.random().toString(36).substring(2, 8).toUpperCase(), []);
+  const referralLink = `${window.location.origin}?ref=${referralCode}`;
+  
+  const referralStats = {
+    totalReferrees: 12,
+    qualifiedReferrees: 5,
+    freeChallengesAvailable: 2,
+  };
+  
+  const copyReferralLink = () => {
+    navigator.clipboard.writeText(referralLink);
+    toast({
+      title: "Copied!",
+      description: "Referral link copied to clipboard",
+    });
+  };
   
   const user = currentUser || {
     id: "demo-user",
@@ -84,6 +107,75 @@ export default function Account() {
             <Button variant="outline" disabled>
               Save Changes
             </Button>
+          </div>
+        </CardContent>
+      </Card>
+      
+      {/* Referral Program */}
+      <Card data-testid="card-referral">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Users className="h-5 w-5" />
+            Referral Program
+          </CardTitle>
+          <CardDescription>
+            Invite friends and earn free challenges
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="space-y-2">
+            <Label>Your Referral Link</Label>
+            <div className="flex gap-2">
+              <Input 
+                value={referralLink} 
+                readOnly 
+                className="font-mono text-sm"
+                data-testid="input-referral-link"
+              />
+              <Button 
+                variant="outline" 
+                size="icon"
+                onClick={copyReferralLink}
+                data-testid="button-copy-referral"
+              >
+                <Copy className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+          
+          <div className="grid sm:grid-cols-3 gap-4">
+            <div className="p-4 rounded-lg bg-muted/50 text-center">
+              <div className="flex items-center justify-center gap-2 mb-2">
+                <Users className="h-4 w-4 text-muted-foreground" />
+                <span className="text-sm text-muted-foreground">Total Referrees</span>
+              </div>
+              <p className="text-2xl font-bold" data-testid="text-total-referrees">{referralStats.totalReferrees}</p>
+            </div>
+            
+            <div className="p-4 rounded-lg bg-muted/50 text-center">
+              <div className="flex items-center justify-center gap-2 mb-2">
+                <CheckCircle className="h-4 w-4 text-muted-foreground" />
+                <span className="text-sm text-muted-foreground">Qualified</span>
+              </div>
+              <p className="text-2xl font-bold" data-testid="text-qualified-referrees">{referralStats.qualifiedReferrees}</p>
+            </div>
+            
+            <div className="p-4 rounded-lg bg-muted/50 text-center">
+              <div className="flex items-center justify-center gap-2 mb-2">
+                <Gift className="h-4 w-4 text-muted-foreground" />
+                <span className="text-sm text-muted-foreground">Free Challenges</span>
+              </div>
+              <p className="text-2xl font-bold text-primary" data-testid="text-free-challenges">{referralStats.freeChallengesAvailable}</p>
+            </div>
+          </div>
+          
+          <div className="p-4 rounded-lg bg-primary/10 border border-primary/20">
+            <h4 className="font-medium mb-2">How it works</h4>
+            <ul className="text-sm text-muted-foreground space-y-1">
+              <li>1. Share your unique referral link with friends</li>
+              <li>2. They sign up and purchase a challenge</li>
+              <li>3. You earn a free challenge for every 3 qualified referrals</li>
+            </ul>
           </div>
         </CardContent>
       </Card>

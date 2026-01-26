@@ -31,10 +31,10 @@ const directoryItems = [
   { icon: Users, label: "About Us", href: "#about", isPage: false },
   { icon: Shield, label: "Why PepperProp", href: "#why", isPage: false },
   { icon: Target, label: "Challenges", href: "#challenges", isPage: false },
-  { icon: Gift, label: "Affiliates", href: "#affiliates", isPage: false },
-  { icon: BookOpen, label: "Learn", href: "/academy", isPage: true },
-  { icon: Users, label: "Referral Program", href: "#referral", isPage: false },
-  { icon: Trophy, label: "Win", href: "#community", isPage: false },
+  { icon: Gift, label: "Partners", href: "#affiliates", isPage: false },
+  { icon: BookOpen, label: "Academy", href: "/academy", isPage: true },
+  { icon: Users, label: "Referral Program", href: "/account", isPage: true },
+  { icon: HelpCircle, label: "Help", href: "#support", isPage: false },
 ];
 
 const whyFeatures = [
