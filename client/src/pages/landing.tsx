@@ -6,6 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import pepperImage from "@/assets/images/pepper.png";
 import heroImage from "@assets/ChatGPT_Image_Jan_26,_2026,_11_31_33_AM_(1)_1769399777038.png";
 import academyBg from "@/assets/images/academy-bg.png";
+import referBg from "@/assets/images/refer-bg.png";
 import {
   ArrowRight,
   TrendingUp,
@@ -587,20 +588,42 @@ export default function Landing() {
             {/* Smaller Boxes Grid */}
             <div className="grid md:grid-cols-3 gap-4">
               {ecosystemBoxes.filter(b => !b.large).map((box) => (
-                <Card
-                  key={box.id}
-                  className="cursor-pointer hover-elevate transition-transform duration-200 hover:scale-[1.02]"
-                  onClick={() => scrollToSection(box.href)}
-                  data-testid={`ecosystem-${box.id}`}
-                >
-                  <CardContent className="p-6">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
-                      <box.icon className="h-5 w-5 text-primary" />
-                    </div>
-                    <h3 className="font-semibold mb-1">{box.title}</h3>
-                    <p className="text-sm text-muted-foreground">{box.description}</p>
-                  </CardContent>
-                </Card>
+                box.id === "referral" ? (
+                  <Card
+                    key={box.id}
+                    className="cursor-pointer hover-elevate transition-transform duration-200 hover:scale-[1.02] overflow-hidden"
+                    onClick={() => scrollToSection(box.href)}
+                    data-testid={`ecosystem-${box.id}`}
+                    style={{
+                      backgroundImage: `url(${referBg})`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center',
+                    }}
+                  >
+                    <CardContent className="p-6 flex flex-col justify-start h-full">
+                      <div className="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center mb-3">
+                        <box.icon className="h-5 w-5 text-white" />
+                      </div>
+                      <h3 className="font-semibold mb-1 text-white">{box.title}</h3>
+                      <p className="text-sm text-white/80">{box.description}</p>
+                    </CardContent>
+                  </Card>
+                ) : (
+                  <Card
+                    key={box.id}
+                    className="cursor-pointer hover-elevate transition-transform duration-200 hover:scale-[1.02]"
+                    onClick={() => scrollToSection(box.href)}
+                    data-testid={`ecosystem-${box.id}`}
+                  >
+                    <CardContent className="p-6">
+                      <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
+                        <box.icon className="h-5 w-5 text-primary" />
+                      </div>
+                      <h3 className="font-semibold mb-1">{box.title}</h3>
+                      <p className="text-sm text-muted-foreground">{box.description}</p>
+                    </CardContent>
+                  </Card>
+                )
               ))}
             </div>
           </div>
