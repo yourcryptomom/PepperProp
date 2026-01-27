@@ -38,13 +38,13 @@ import {
 } from "lucide-react";
 
 const directoryItems = [
-  { icon: null, label: "About Us", href: "#about", isPage: false, image: aboutIcon, imageSize: "w-16 h-16" },
+  { icon: null, label: "About Us", href: "#about", isPage: false, image: aboutIcon, imageSize: "w-[70px] h-[70px]" },
   { icon: null, label: "Why Us", href: "#why", isPage: false, image: pepperIcon, imageSize: "w-16 h-16" },
   { icon: null, label: "Challenges", href: "#challenges", isPage: false, image: challengesIcon, imageSize: "w-16 h-16" },
-  { icon: null, label: "Partners", href: "#affiliates", isPage: false, image: partnersIcon, imageSize: "w-16 h-16" },
-  { icon: null, label: "Academy", href: "/academy", isPage: true, image: academyIcon, imageSize: "w-16 h-16" },
-  { icon: null, label: "Bring Friends", href: "/account", isPage: true, image: referralIcon, imageSize: "w-16 h-16" },
-  { icon: null, label: "Help", href: "#support", isPage: false, image: helpIcon, imageSize: "w-16 h-16" },
+  { icon: null, label: "Partners", href: "#affiliates", isPage: false, image: partnersIcon, imageSize: "w-[70px] h-[70px]" },
+  { icon: null, label: "Academy", href: "/academy", isPage: true, image: academyIcon, imageSize: "w-[70px] h-[70px]" },
+  { icon: null, label: "Bring Friends", href: "/account", isPage: true, image: referralIcon, imageSize: "w-[70px] h-[70px]" },
+  { icon: null, label: "Help", href: "#support", isPage: false, image: helpIcon, imageSize: "w-[70px] h-[70px]" },
 ];
 
 const whyFeatures = [
