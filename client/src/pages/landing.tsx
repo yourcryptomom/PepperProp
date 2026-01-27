@@ -8,6 +8,7 @@ import heroImage from "@assets/ChatGPT_Image_Jan_26,_2026,_11_31_33_AM_(1)_17693
 import academyBg from "@/assets/images/academy-bg.png";
 import referBg from "@/assets/images/refer-bg.png";
 import pepperIcon from "@/assets/images/pepper-icon.png";
+import aboutIcon from "@/assets/images/about-icon.png";
 import {
   ArrowRight,
   TrendingUp,
@@ -32,7 +33,7 @@ import {
 } from "lucide-react";
 
 const directoryItems = [
-  { icon: Users, label: "About Us", href: "#about", isPage: false },
+  { icon: null, label: "About Us", href: "#about", isPage: false, image: aboutIcon },
   { icon: null, label: "Why Us", href: "#why", isPage: false, image: pepperIcon },
   { icon: Target, label: "Challenges", href: "#challenges", isPage: false },
   { icon: Gift, label: "Partners", href: "#affiliates", isPage: false },
