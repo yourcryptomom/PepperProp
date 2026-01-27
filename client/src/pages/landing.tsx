@@ -9,6 +9,7 @@ import academyBg from "@/assets/images/academy-bg.png";
 import referBg from "@/assets/images/refer-bg.png";
 import pepperIcon from "@/assets/images/pepper-icon.png";
 import aboutIcon from "@/assets/images/about-icon.png";
+import challengesIcon from "@/assets/images/challenges-icon.png";
 import {
   ArrowRight,
   TrendingUp,
@@ -35,7 +36,7 @@ import {
 const directoryItems = [
   { icon: null, label: "About Us", href: "#about", isPage: false, image: aboutIcon, imageSize: "w-[84px] h-[84px]" },
   { icon: null, label: "Why Us", href: "#why", isPage: false, image: pepperIcon },
-  { icon: Target, label: "Challenges", href: "#challenges", isPage: false },
+  { icon: null, label: "Challenges", href: "#challenges", isPage: false, image: challengesIcon, imageSize: "w-[84px] h-[84px]" },
   { icon: Gift, label: "Partners", href: "#affiliates", isPage: false },
   { icon: BookOpen, label: "Academy", href: "/academy", isPage: true },
   { icon: Users, label: "Referral Program", href: "/account", isPage: true },
