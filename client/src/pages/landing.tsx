@@ -33,7 +33,7 @@ import {
 } from "lucide-react";
 
 const directoryItems = [
-  { icon: null, label: "About Us", href: "#about", isPage: false, image: aboutIcon },
+  { icon: null, label: "About Us", href: "#about", isPage: false, image: aboutIcon, imageSize: "w-[84px] h-[84px]" },
   { icon: null, label: "Why Us", href: "#why", isPage: false, image: pepperIcon },
   { icon: Target, label: "Challenges", href: "#challenges", isPage: false },
   { icon: Gift, label: "Partners", href: "#affiliates", isPage: false },
@@ -241,7 +241,7 @@ export default function Landing() {
                   data-testid={`directory-${item.label.toLowerCase().replace(/\s/g, '-')}`}
                 >
                   {item.image ? (
-                    <img src={item.image} alt={item.label} className="w-14 h-14 object-contain" />
+                    <img src={item.image} alt={item.label} className={`${item.imageSize || 'w-14 h-14'} object-contain`} />
                   ) : (
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
                       {item.icon && <item.icon className="h-5 w-5 text-primary" />}
