@@ -13,6 +13,7 @@ import challengesIcon from "@/assets/images/challenges-icon.png";
 import partnersIcon from "@/assets/images/partners-icon.png";
 import academyIcon from "@/assets/images/academy-icon.png";
 import referralIcon from "@/assets/images/referral-icon.jpg";
+import helpIcon from "@/assets/images/help-icon.png";
 import {
   ArrowRight,
   TrendingUp,
@@ -43,7 +44,7 @@ const directoryItems = [
   { icon: null, label: "Partners", href: "#affiliates", isPage: false, image: partnersIcon, imageSize: "w-[84px] h-[84px]" },
   { icon: null, label: "Academy", href: "/academy", isPage: true, image: academyIcon, imageSize: "w-[84px] h-[84px]" },
   { icon: null, label: "Bring Friends", href: "/account", isPage: true, image: referralIcon, imageSize: "w-[84px] h-[84px]" },
-  { icon: HelpCircle, label: "Help", href: "#support", isPage: false },
+  { icon: null, label: "Help", href: "#support", isPage: false, image: helpIcon, imageSize: "w-[84px] h-[84px]" },
 ];
 
 const whyFeatures = [
