@@ -11,6 +11,7 @@ import pepperIcon from "@/assets/images/pepper-icon.png";
 import aboutIcon from "@/assets/images/about-icon.png";
 import challengesIcon from "@/assets/images/challenges-icon.png";
 import partnersIcon from "@/assets/images/partners-icon.png";
+import academyIcon from "@/assets/images/academy-icon.png";
 import {
   ArrowRight,
   TrendingUp,
@@ -39,7 +40,7 @@ const directoryItems = [
   { icon: null, label: "Why Us", href: "#why", isPage: false, image: pepperIcon },
   { icon: null, label: "Challenges", href: "#challenges", isPage: false, image: challengesIcon, imageSize: "w-[84px] h-[84px]" },
   { icon: null, label: "Partners", href: "#affiliates", isPage: false, image: partnersIcon, imageSize: "w-[84px] h-[84px]" },
-  { icon: BookOpen, label: "Academy", href: "/academy", isPage: true },
+  { icon: null, label: "Academy", href: "/academy", isPage: true, image: academyIcon, imageSize: "w-[84px] h-[84px]" },
   { icon: Users, label: "Referral Program", href: "/account", isPage: true },
   { icon: HelpCircle, label: "Help", href: "#support", isPage: false },
 ];
@@ -224,13 +225,17 @@ export default function Landing() {
                   key={item.label}
                   variant="outline"
                   asChild
-                  className="flex flex-col items-center gap-2 h-auto py-4 min-w-[100px]"
+                  className={`flex flex-col items-center gap-2 h-auto py-4 ${item.image ? 'min-w-[80px]' : 'min-w-[100px]'}`}
                   data-testid={`directory-${item.label.toLowerCase().replace(/\s/g, '-')}`}
                 >
                   <Link href={item.href}>
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                      {item.icon && <item.icon className="h-5 w-5 text-primary" />}
-                    </div>
+                    {item.image ? (
+                      <img src={item.image} alt={item.label} className={`${item.imageSize || 'w-14 h-14'} object-contain`} />
+                    ) : (
+                      <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                        {item.icon && <item.icon className="h-5 w-5 text-primary" />}
+                      </div>
+                    )}
                     <span className="text-sm font-medium text-center">{item.label}</span>
                   </Link>
                 </Button>
