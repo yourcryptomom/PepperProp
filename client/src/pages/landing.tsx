@@ -38,13 +38,13 @@ import {
 } from "lucide-react";
 
 const directoryItems = [
-  { icon: null, label: "About Us", href: "#about", isPage: false, image: aboutIcon, imageSize: "w-[84px] h-[84px]" },
-  { icon: null, label: "Why Us", href: "#why", isPage: false, image: pepperIcon },
-  { icon: null, label: "Challenges", href: "#challenges", isPage: false, image: challengesIcon, imageSize: "w-[84px] h-[84px]" },
-  { icon: null, label: "Partners", href: "#affiliates", isPage: false, image: partnersIcon, imageSize: "w-[84px] h-[84px]" },
-  { icon: null, label: "Academy", href: "/academy", isPage: true, image: academyIcon, imageSize: "w-[84px] h-[84px]" },
-  { icon: null, label: "Bring Friends", href: "/account", isPage: true, image: referralIcon, imageSize: "w-[84px] h-[84px]" },
-  { icon: null, label: "Help", href: "#support", isPage: false, image: helpIcon, imageSize: "w-[84px] h-[84px]" },
+  { icon: null, label: "About Us", href: "#about", isPage: false, image: aboutIcon, imageSize: "w-16 h-16" },
+  { icon: null, label: "Why Us", href: "#why", isPage: false, image: pepperIcon, imageSize: "w-16 h-16" },
+  { icon: null, label: "Challenges", href: "#challenges", isPage: false, image: challengesIcon, imageSize: "w-16 h-16" },
+  { icon: null, label: "Partners", href: "#affiliates", isPage: false, image: partnersIcon, imageSize: "w-16 h-16" },
+  { icon: null, label: "Academy", href: "/academy", isPage: true, image: academyIcon, imageSize: "w-16 h-16" },
+  { icon: null, label: "Bring Friends", href: "/account", isPage: true, image: referralIcon, imageSize: "w-16 h-16" },
+  { icon: null, label: "Help", href: "#support", isPage: false, image: helpIcon, imageSize: "w-16 h-16" },
 ];
 
 const whyFeatures = [
@@ -225,37 +225,25 @@ export default function Landing() {
               item.isPage ? (
                 <Button
                   key={item.label}
-                  variant="outline"
+                  variant="ghost"
                   asChild
-                  className={`flex flex-col items-center gap-2 h-auto py-4 ${item.image ? 'min-w-[80px]' : 'min-w-[100px]'}`}
+                  className="flex flex-col items-center gap-2 h-auto py-4 min-w-[80px]"
                   data-testid={`directory-${item.label.toLowerCase().replace(/\s/g, '-')}`}
                 >
                   <Link href={item.href}>
-                    {item.image ? (
-                      <img src={item.image} alt={item.label} className={`${item.imageSize || 'w-14 h-14'} object-contain`} />
-                    ) : (
-                      <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                        {item.icon && <item.icon className="h-5 w-5 text-primary" />}
-                      </div>
-                    )}
+                    <img src={item.image} alt={item.label} className={`${item.imageSize} object-contain`} />
                     <span className="text-sm font-medium text-center">{item.label}</span>
                   </Link>
                 </Button>
               ) : (
                 <Button
                   key={item.label}
-                  variant="outline"
+                  variant="ghost"
                   onClick={() => scrollToSection(item.href)}
-                  className={`flex flex-col items-center gap-2 h-auto py-4 ${item.image ? 'min-w-[80px]' : 'min-w-[100px]'}`}
+                  className="flex flex-col items-center gap-2 h-auto py-4 min-w-[80px]"
                   data-testid={`directory-${item.label.toLowerCase().replace(/\s/g, '-')}`}
                 >
-                  {item.image ? (
-                    <img src={item.image} alt={item.label} className={`${item.imageSize || 'w-14 h-14'} object-contain`} />
-                  ) : (
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                      {item.icon && <item.icon className="h-5 w-5 text-primary" />}
-                    </div>
-                  )}
+                  <img src={item.image} alt={item.label} className={`${item.imageSize} object-contain`} />
                   <span className="text-sm font-medium text-center">{item.label}</span>
                 </Button>
               )
