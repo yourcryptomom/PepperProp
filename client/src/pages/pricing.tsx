@@ -1,204 +1,294 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Check, Zap, Star } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { HelpCircle, ArrowRight } from "lucide-react";
 
-const plans = [
-  {
-    id: "5k",
-    name: "Starter",
-    accountSize: 5000,
-    price: 49,
-    profitTarget: 8,
-    dailyLoss: 5,
-    totalDrawdown: 10,
-    minDays: 5,
-    maxLeverageBtc: 5,
-    maxLeverageAlts: 3,
-    popular: false,
-  },
-  {
-    id: "10k",
-    name: "Standard",
-    accountSize: 10000,
-    price: 99,
-    profitTarget: 8,
-    dailyLoss: 5,
-    totalDrawdown: 10,
-    minDays: 5,
-    maxLeverageBtc: 5,
-    maxLeverageAlts: 3,
-    popular: false,
-  },
-  {
-    id: "25k",
-    name: "Professional",
-    accountSize: 25000,
-    price: 199,
-    profitTarget: 8,
-    dailyLoss: 5,
-    totalDrawdown: 10,
-    minDays: 5,
-    maxLeverageBtc: 5,
-    maxLeverageAlts: 3,
-    popular: true,
-  },
-  {
-    id: "50k",
-    name: "Advanced",
-    accountSize: 50000,
-    price: 349,
-    profitTarget: 8,
-    dailyLoss: 5,
-    totalDrawdown: 10,
-    minDays: 5,
-    maxLeverageBtc: 5,
-    maxLeverageAlts: 3,
-    popular: false,
-  },
-  {
-    id: "100k",
-    name: "Elite",
-    accountSize: 100000,
-    price: 599,
-    profitTarget: 8,
-    dailyLoss: 5,
-    totalDrawdown: 10,
-    minDays: 5,
-    maxLeverageBtc: 5,
-    maxLeverageAlts: 3,
-    popular: false,
-  },
+const accountSizes = [
+  { size: 5000, label: "$5,000" },
+  { size: 10000, label: "$10,000" },
+  { size: 25000, label: "$25,000" },
+  { size: 50000, label: "$50,000" },
+  { size: 100000, label: "$100,000" },
 ];
 
+const pricingData = {
+  "1-step": {
+    5000: { price: 98, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    10000: { price: 198, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    25000: { price: 398, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    50000: { price: 698, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    100000: { price: 1198, step1: { targetProfit: "15%", maxLossDay: "4%", maxDrawdown: "8%", minDays: 7 }, funded: { targetProfit: "N/A", maxLossDay: "4%", maxDrawdown: "8%", minDays: "N/A" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+  },
+  "2-step": {
+    5000: { price: 49, stage1: { targetProfit: "10%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 5 }, stage2: { targetProfit: "15%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 3 }, funded: { targetProfit: "90-10", maxLossDay: "5%", maxDrawdown: "10%", minDays: "Daily" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    10000: { price: 99, stage1: { targetProfit: "10%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 5 }, stage2: { targetProfit: "15%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 3 }, funded: { targetProfit: "90-10", maxLossDay: "5%", maxDrawdown: "10%", minDays: "Daily" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    25000: { price: 249, stage1: { targetProfit: "10%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 5 }, stage2: { targetProfit: "15%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 3 }, funded: { targetProfit: "90-10", maxLossDay: "5%", maxDrawdown: "10%", minDays: "Daily" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    50000: { price: 399, stage1: { targetProfit: "10%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 5 }, stage2: { targetProfit: "15%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 3 }, funded: { targetProfit: "90-10", maxLossDay: "5%", maxDrawdown: "10%", minDays: "Daily" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+    100000: { price: 799, stage1: { targetProfit: "10%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 5 }, stage2: { targetProfit: "15%", maxLossDay: "5%", maxDrawdown: "8%", minDays: 3 }, funded: { targetProfit: "90-10", maxLossDay: "5%", maxDrawdown: "10%", minDays: "Daily" }, tradingPeriod: "Unlimited", maxLeverage: "1:5" },
+  },
+};
+
 export default function Pricing() {
+  const [challengeType, setChallengeType] = useState<"1-step" | "2-step">("2-step");
+  const [selectedSize, setSelectedSize] = useState<number>(5000);
+  
+  const currentPricing = pricingData[challengeType][selectedSize as keyof typeof pricingData["1-step"]];
+
   return (
     <div className="min-h-screen py-12" id="pricing-page">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <Badge variant="secondary" className="mb-4">
-            <Zap className="h-3 w-3 mr-1" />
-            Limited Time Offer
-          </Badge>
           <h1 className="text-4xl font-bold mb-4">Choose Your Challenge</h1>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Select an account size that matches your trading style. All plans include 
-            the same profit split and trading rules.
+          <p className="text-muted-foreground max-w-xl mx-auto">
+            Select your preferred challenge type and account size to get started.
           </p>
         </div>
         
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mb-12">
-          {plans.map((plan) => (
-            <Card 
-              key={plan.id} 
-              className={`relative flex flex-col ${plan.popular ? 'border-primary glow-primary' : ''}`}
-              data-testid={`card-plan-${plan.id}`}
-            >
-              {plan.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <Badge className="gap-1">
-                    <Star className="h-3 w-3" />
-                    Most Popular
-                  </Badge>
-                </div>
-              )}
-              
-              <CardHeader className="text-center pb-4">
-                <CardTitle className="text-lg">{plan.name}</CardTitle>
-                <CardDescription className="text-2xl font-bold text-foreground">
-                  ${plan.accountSize.toLocaleString()}
-                </CardDescription>
-              </CardHeader>
-              
-              <CardContent className="flex-1 space-y-4">
-                <div className="text-center pb-4 border-b border-border">
-                  <span className="text-3xl font-bold">${plan.price}</span>
-                  <span className="text-muted-foreground">/one-time</span>
-                </div>
-                
-                <ul className="space-y-2 text-sm">
-                  <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary flex-shrink-0" />
-                    <span>{plan.profitTarget}% Profit Target</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary flex-shrink-0" />
-                    <span>{plan.dailyLoss}% Daily Loss Limit</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary flex-shrink-0" />
-                    <span>{plan.totalDrawdown}% Total Drawdown</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary flex-shrink-0" />
-                    <span>{plan.minDays} Min Trading Days</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary flex-shrink-0" />
-                    <span>{plan.maxLeverageBtc}x BTC/ETH Leverage</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary flex-shrink-0" />
-                    <span>{plan.maxLeverageAlts}x Alts Leverage</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary flex-shrink-0" />
-                    <span>80% Profit Split</span>
-                  </li>
-                </ul>
-              </CardContent>
-              
-              <CardFooter>
-                <Button 
-                  asChild 
-                  className="w-full" 
-                  variant={plan.popular ? "default" : "outline"}
-                  data-testid={`button-buy-${plan.id}`}
+        <div className="max-w-4xl mx-auto">
+          {/* Challenge Type Toggle */}
+          <div className="flex justify-center mb-8">
+            <div className="inline-flex rounded-full bg-muted p-1" data-testid="toggle-challenge-type">
+              <Button
+                variant={challengeType === "1-step" ? "default" : "ghost"}
+                size="sm"
+                onClick={() => setChallengeType("1-step")}
+                className="rounded-full"
+                data-testid="button-1-step"
+              >
+                1-Step
+              </Button>
+              <Button
+                variant={challengeType === "2-step" ? "default" : "ghost"}
+                size="sm"
+                onClick={() => setChallengeType("2-step")}
+                className="rounded-full"
+                data-testid="button-2-step"
+              >
+                2-Step
+              </Button>
+            </div>
+          </div>
+          
+          {/* Account Size Toggle */}
+          <div className="flex justify-center mb-8">
+            <div className="inline-flex flex-wrap justify-center gap-2 p-1" data-testid="toggle-account-size">
+              {accountSizes.map((account) => (
+                <Button
+                  key={account.size}
+                  variant={selectedSize === account.size ? "default" : "secondary"}
+                  size="sm"
+                  onClick={() => setSelectedSize(account.size)}
+                  className="rounded-full"
+                  data-testid={`button-size-${account.size}`}
                 >
-                  <Link href={`/buy/${plan.id}`}>
-                    Buy Challenge
-                  </Link>
+                  {account.label}
                 </Button>
-              </CardFooter>
-            </Card>
-          ))}
+              ))}
+            </div>
+          </div>
+          
+          {/* Rules Table */}
+          <Card className="mb-6" data-testid="card-pricing-table">
+            <CardContent className="p-0">
+              <Table>
+                <TableHeader>
+                  <TableRow className="border-border">
+                    <TableHead className="w-[200px]">Rule</TableHead>
+                    {challengeType === "1-step" ? (
+                      <>
+                        <TableHead className="text-center">Step 1</TableHead>
+                        <TableHead className="text-center">Funded</TableHead>
+                      </>
+                    ) : (
+                      <>
+                        <TableHead className="text-center">Stage 1</TableHead>
+                        <TableHead className="text-center">Stage 2</TableHead>
+                        <TableHead className="text-center">Funded</TableHead>
+                      </>
+                    )}
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell className="font-medium">
+                      <div className="flex items-center gap-1">
+                        Target Profit
+                        <HelpCircle className="h-3 w-3 text-muted-foreground" />
+                      </div>
+                    </TableCell>
+                    {challengeType === "1-step" ? (
+                      <>
+                        <TableCell className="text-center">{(currentPricing as any).step1.targetProfit}</TableCell>
+                        <TableCell className="text-center text-muted-foreground">N/A</TableCell>
+                      </>
+                    ) : (
+                      <>
+                        <TableCell className="text-center">{(currentPricing as any).stage1.targetProfit}</TableCell>
+                        <TableCell className="text-center">{(currentPricing as any).stage2.targetProfit}</TableCell>
+                        <TableCell className="text-center">{(currentPricing as any).funded.targetProfit}</TableCell>
+                      </>
+                    )}
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">
+                      <div className="flex items-center gap-1">
+                        Daily Loss Limit
+                        <HelpCircle className="h-3 w-3 text-muted-foreground" />
+                      </div>
+                    </TableCell>
+                    {challengeType === "1-step" ? (
+                      <>
+                        <TableCell className="text-center">{(currentPricing as any).step1.maxLossDay}</TableCell>
+                        <TableCell className="text-center">{(currentPricing as any).funded.maxLossDay}</TableCell>
+                      </>
+                    ) : (
+                      <>
+                        <TableCell className="text-center">{(currentPricing as any).stage1.maxLossDay}</TableCell>
+                        <TableCell className="text-center">{(currentPricing as any).stage2.maxLossDay}</TableCell>
+                        <TableCell className="text-center">{(currentPricing as any).funded.maxLossDay}</TableCell>
+                      </>
+                    )}
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">
+                      <div className="flex items-center gap-1">
+                        Max Drawdown
+                        <HelpCircle className="h-3 w-3 text-muted-foreground" />
+                      </div>
+                    </TableCell>
+                    {challengeType === "1-step" ? (
+                      <>
+                        <TableCell className="text-center">{(currentPricing as any).step1.maxDrawdown}</TableCell>
+                        <TableCell className="text-center">{(currentPricing as any).funded.maxDrawdown}</TableCell>
+                      </>
+                    ) : (
+                      <>
+                        <TableCell className="text-center">{(currentPricing as any).stage1.maxDrawdown}</TableCell>
+                        <TableCell className="text-center">{(currentPricing as any).stage2.maxDrawdown}</TableCell>
+                        <TableCell className="text-center">{(currentPricing as any).funded.maxDrawdown}</TableCell>
+                      </>
+                    )}
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">
+                      <div className="flex items-center gap-1">
+                        Min. Trading Days
+                        <HelpCircle className="h-3 w-3 text-muted-foreground" />
+                      </div>
+                    </TableCell>
+                    {challengeType === "1-step" ? (
+                      <>
+                        <TableCell className="text-center">{(currentPricing as any).step1.minDays}</TableCell>
+                        <TableCell className="text-center text-muted-foreground">N/A</TableCell>
+                      </>
+                    ) : (
+                      <>
+                        <TableCell className="text-center">{(currentPricing as any).stage1.minDays}</TableCell>
+                        <TableCell className="text-center">{(currentPricing as any).stage2.minDays}</TableCell>
+                        <TableCell className="text-center">{(currentPricing as any).funded.minDays}</TableCell>
+                      </>
+                    )}
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">Trading Period</TableCell>
+                    {challengeType === "1-step" ? (
+                      <>
+                        <TableCell className="text-center text-muted-foreground">{currentPricing.tradingPeriod}</TableCell>
+                        <TableCell className="text-center text-muted-foreground">{currentPricing.tradingPeriod}</TableCell>
+                      </>
+                    ) : (
+                      <>
+                        <TableCell className="text-center text-muted-foreground">{currentPricing.tradingPeriod}</TableCell>
+                        <TableCell className="text-center text-muted-foreground">{currentPricing.tradingPeriod}</TableCell>
+                        <TableCell className="text-center text-muted-foreground">{currentPricing.tradingPeriod}</TableCell>
+                      </>
+                    )}
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">Max Leverage</TableCell>
+                    {challengeType === "1-step" ? (
+                      <>
+                        <TableCell className="text-center">{currentPricing.maxLeverage}</TableCell>
+                        <TableCell className="text-center">{currentPricing.maxLeverage}</TableCell>
+                      </>
+                    ) : (
+                      <>
+                        <TableCell className="text-center">{currentPricing.maxLeverage}</TableCell>
+                        <TableCell className="text-center">{currentPricing.maxLeverage}</TableCell>
+                        <TableCell className="text-center">{currentPricing.maxLeverage}</TableCell>
+                      </>
+                    )}
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+          
+          {/* Price Footer */}
+          <Card data-testid="card-pricing-footer">
+            <CardContent className="p-6">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                  <p className="text-sm text-muted-foreground">Account Size</p>
+                  <p className="text-2xl font-bold">${selectedSize.toLocaleString()}</p>
+                </div>
+                <div className="flex items-center gap-6">
+                  <div className="text-right">
+                    <p className="text-sm text-muted-foreground">Price</p>
+                    <p className="text-3xl font-bold text-gradient">${currentPricing.price}</p>
+                  </div>
+                  <Button 
+                    size="lg"
+                    asChild
+                    data-testid="button-start-now"
+                  >
+                    <Link href={`/buy/${selectedSize === 5000 ? '5k' : selectedSize === 10000 ? '10k' : selectedSize === 25000 ? '25k' : selectedSize === 50000 ? '50k' : '100k'}`}>
+                      Start Challenge
+                      <ArrowRight className="h-5 w-5 ml-2" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+          
+          {/* FAQ Preview */}
+          <Card className="max-w-3xl mx-auto mt-12">
+            <CardHeader>
+              <CardTitle>Frequently Asked Questions</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <h4 className="font-medium mb-1">How do payouts work?</h4>
+                <p className="text-sm text-muted-foreground">
+                  Once you pass the challenge and start trading with a funded account, you can request 
+                  payouts at any time. Payouts are processed within 24 hours via cryptocurrency.
+                </p>
+              </div>
+              <div>
+                <h4 className="font-medium mb-1">What happens if I fail the challenge?</h4>
+                <p className="text-sm text-muted-foreground">
+                  If you breach any of the risk rules, your challenge ends. You can always purchase 
+                  a new challenge and try again with what you've learned.
+                </p>
+              </div>
+              <div>
+                <h4 className="font-medium mb-1">Can I trade any crypto pair?</h4>
+                <p className="text-sm text-muted-foreground">
+                  Yes! You can trade BTC, ETH, SOL, XRP, BNB, and more. Leverage limits vary 
+                  by asset class to ensure proper risk management.
+                </p>
+              </div>
+            </CardContent>
+            <CardFooter>
+              <Button asChild variant="ghost" className="w-full">
+                <Link href="/faq">View All FAQs</Link>
+              </Button>
+            </CardFooter>
+          </Card>
         </div>
-        
-        {/* FAQ Preview */}
-        <Card className="max-w-3xl mx-auto">
-          <CardHeader>
-            <CardTitle>Frequently Asked Questions</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <h4 className="font-medium mb-1">How do payouts work?</h4>
-              <p className="text-sm text-muted-foreground">
-                Once you pass the challenge and start trading with a funded account, you can request 
-                payouts at any time. Payouts are processed within 24 hours via cryptocurrency.
-              </p>
-            </div>
-            <div>
-              <h4 className="font-medium mb-1">What happens if I fail the challenge?</h4>
-              <p className="text-sm text-muted-foreground">
-                If you breach any of the risk rules, your challenge ends. You can always purchase 
-                a new challenge and try again with what you've learned.
-              </p>
-            </div>
-            <div>
-              <h4 className="font-medium mb-1">Can I trade any crypto pair?</h4>
-              <p className="text-sm text-muted-foreground">
-                Yes! You can trade BTC, ETH, SOL, XRP, BNB, and more. Leverage limits vary 
-                by asset class to ensure proper risk management.
-              </p>
-            </div>
-          </CardContent>
-          <CardFooter>
-            <Button asChild variant="ghost" className="w-full">
-              <Link href="/faq">View All FAQs</Link>
-            </Button>
-          </CardFooter>
-        </Card>
       </div>
     </div>
   );
