@@ -101,8 +101,9 @@ const ecosystemBoxes = [
     id: "referral",
     title: "Refer a Friend",
     description: "Invite 3 friends and get a free challenge",
-    href: "#referral",
+    href: "/account#referral",
     icon: Gift,
+    isPage: true,
   },
   {
     id: "careers",
@@ -592,22 +593,22 @@ export default function Landing() {
             <div className="grid md:grid-cols-3 gap-4">
               {ecosystemBoxes.filter(b => !b.large).map((box) => (
                 box.id === "referral" ? (
-                  <Card
-                    key={box.id}
-                    className="cursor-pointer hover-elevate transition-transform duration-200 hover:scale-[1.02] overflow-hidden aspect-square"
-                    onClick={() => scrollToSection(box.href)}
-                    data-testid={`ecosystem-${box.id}`}
-                    style={{
-                      backgroundImage: `url(${referBg})`,
-                      backgroundSize: 'cover',
-                      backgroundPosition: 'center',
-                    }}
-                  >
-                    <CardContent className="p-6">
-                      <h3 className="font-semibold mb-1 text-white">{box.title}</h3>
-                      <p className="text-sm text-white/80">{box.description}</p>
-                    </CardContent>
-                  </Card>
+                  <Link key={box.id} href="/account#referral">
+                    <Card
+                      className="cursor-pointer hover-elevate transition-transform duration-200 hover:scale-[1.02] overflow-hidden aspect-square"
+                      data-testid={`ecosystem-${box.id}`}
+                      style={{
+                        backgroundImage: `url(${referBg})`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                      }}
+                    >
+                      <CardContent className="p-6">
+                        <h3 className="font-semibold mb-1 text-white">{box.title}</h3>
+                        <p className="text-sm text-white/80">{box.description}</p>
+                      </CardContent>
+                    </Card>
+                  </Link>
                 ) : (
                   <Card
                     key={box.id}

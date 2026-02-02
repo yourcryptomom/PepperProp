@@ -112,7 +112,7 @@ export default function Account() {
       </Card>
       
       {/* Referral Program */}
-      <Card data-testid="card-referral">
+      <Card id="referral" data-testid="card-referral">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Users className="h-5 w-5" />
