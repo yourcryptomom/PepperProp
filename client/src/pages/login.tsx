@@ -7,66 +7,54 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { useAppStore } from "@/lib/store";
+import { apiRequest } from "@/lib/queryClient";
 import { DollarSign, Mail, Phone, Loader2, ArrowRight } from "lucide-react";
 
 export default function Login() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
-  const { setCurrentUser, setChallengeAccount } = useAppStore();
-  
+  const { setCurrentUser, setAuthToken } = useAppStore();
+
   const [isLoading, setIsLoading] = useState(false);
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
-  
+
   const handleLogin = async (method: "email" | "phone") => {
+    const loginEmail = method === "email" ? email : `${phone}@phone.user`;
+    if (!loginEmail || !password) {
+      toast({ title: "Error", description: "Please fill in all fields.", variant: "destructive" });
+      return;
+    }
+
     setIsLoading(true);
-    
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    
-    // Mock login - create demo user
-    setCurrentUser({
-      id: "user-1",
-      email: method === "email" ? email : `${phone}@phone.user`,
-      username: method === "email" ? email.split("@")[0] : `user${phone.slice(-4)}`,
-      role: "trader",
-      kycStatus: "pending",
-      createdAt: new Date().toISOString(),
-    });
-    
-    // Create demo challenge account
-    setChallengeAccount({
-      id: "acc-1",
-      userId: "user-1",
-      planId: "25k",
-      status: "active",
-      startingBalance: 25000,
-      currentBalance: 26500,
-      equity: 26800,
-      unrealizedPnl: 300,
-      realizedPnl: 1500,
-      tradingDays: 3,
-      dailyPnl: 450,
-      dailyLossLimit: 1250,
-      totalDrawdown: 2500,
-      highWaterMark: 26500,
-      profitTargetReached: false,
-      dailyLossBreached: false,
-      totalDrawdownBreached: false,
-      createdAt: new Date().toISOString(),
-      lastTradedAt: new Date().toISOString(),
-    });
-    
-    toast({
-      title: "Welcome back!",
-      description: "You have been logged in successfully.",
-    });
-    
-    setIsLoading(false);
-    setLocation("/dashboard");
+    try {
+      const res = await apiRequest("POST", "/api/auth/login", {
+        email: loginEmail,
+        password,
+      });
+      const data = await res.json();
+
+      setCurrentUser(data.user);
+      setAuthToken(data.token);
+
+      toast({ title: "Welcome back!", description: "You have been logged in successfully." });
+
+      if (data.user.role === "admin") {
+        setLocation("/admin");
+      } else if (data.user.role === "affiliate") {
+        setLocation("/affiliate/dashboard");
+      } else {
+        setLocation("/dashboard");
+      }
+    } catch (err: any) {
+      const msg = err.message?.includes("401") ? "Invalid email or password" : "Login failed. Please try again.";
+      toast({ title: "Error", description: msg, variant: "destructive" });
+    } finally {
+      setIsLoading(false);
+    }
   };
-  
+
   return (
     <div className="min-h-screen flex items-center justify-center py-12 px-4">
       <Card className="w-full max-w-md" data-testid="card-login">
@@ -77,7 +65,7 @@ export default function Login() {
           <CardTitle className="text-2xl">Welcome Back</CardTitle>
           <CardDescription>Sign in to your PepperProp account</CardDescription>
         </CardHeader>
-        
+
         <CardContent>
           <Tabs defaultValue="email" className="w-full">
             <TabsList className="grid w-full grid-cols-2 mb-6">
@@ -90,7 +78,7 @@ export default function Login() {
                 Phone
               </TabsTrigger>
             </TabsList>
-            
+
             <TabsContent value="email" className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
@@ -112,6 +100,7 @@ export default function Login() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   data-testid="input-password"
+                  onKeyDown={(e) => e.key === "Enter" && handleLogin("email")}
                 />
               </div>
               <Button
@@ -130,7 +119,7 @@ export default function Login() {
                 )}
               </Button>
             </TabsContent>
-            
+
             <TabsContent value="phone" className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="phone">Phone Number</Label>
@@ -152,6 +141,7 @@ export default function Login() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   data-testid="input-password-phone"
+                  onKeyDown={(e) => e.key === "Enter" && handleLogin("phone")}
                 />
               </div>
               <Button
@@ -172,7 +162,7 @@ export default function Login() {
             </TabsContent>
           </Tabs>
         </CardContent>
-        
+
         <CardFooter className="flex-col gap-4">
           <div className="text-sm text-center text-muted-foreground">
             <Link href="#" className="hover:text-foreground">

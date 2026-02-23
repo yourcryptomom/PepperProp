@@ -1,0 +1,214 @@
+You are a senior full-stack engineer working inside my existing monorepo (single server on port 5000): Vite+React TS frontend (Wouter, Zustand, TanStack Query, Tailwind, shadcn/ui) and Express TS backend. There is currently in-memory storage; you must add a persistent database.
+
+MISSION
+Implement two systems end-to-end:
+(A) Affiliate Program (external partners) + affiliate portal
+(B) Referral Program (regular users) + user referral dashboard
+
+IMPORTANT: Adapt to existing code conventions and folder structure. Do not create a separate app/server. Use the same Express server and React frontend.
+
+STEP 0 — REPO DISCOVERY (MANDATORY FIRST)
+1) Inspect repo structure and summarize:
+   - frontend routes (Wouter)
+   - API routing patterns
+   - existing “admin panel” implementation
+   - existing “payment” model/entity and any purchase endpoints
+   - any existing user/auth scaffolding
+2) Propose which files you will change/create and why.
+3) Only then begin implementation.
+
+PERSISTENCE (REQUIRED)
+Current storage is in-memory. Add a real DB with migrations.
+- Preferred: PostgreSQL + Prisma ORM (or Drizzle) with migrations.
+- Provide docker-compose.yml for local Postgres.
+- Also support SQLite for “quick dev” if Postgres env vars are not present (optional but helpful).
+- All new features must work with persistent storage.
+
+AUTH (REQUIRED FOR MVP)
+Auth is not built yet, but these features require it.
+Implement MVP auth:
+- Email + password signup/login (bcrypt hash)
+- Support email + phone fields (phone can be optional at signup but stored when provided)
+- JWT-based auth (access token) stored securely (httpOnly cookie preferred; if repo already uses another method, follow it)
+- Roles:
+  - user (default)
+  - admin
+  - affiliate (partner account role)
+OAuth is planned later; create placeholders/interfaces but do not block MVP on OAuth.
+
+DOMAINS / ROUTING
+- Same app, same server, same routes.
+- Support subdomain aff.pepperprop.com pointing to same app/routes.
+- Affiliate links should work on aff.* and land on the main app flow.
+- Referral links live on pepperprop.com.
+
+LINK FORMATS
+Referral link:
+- pepperprop.com/r/<refCode> (preferred) and also accept ?ref=<refCode>
+Affiliate link:
+- aff.pepperprop.com/<affiliateSlug> (preferred) and also accept ?aff=<affiliateCode>
+
+ATTRIBUTION WINDOWS + RULES (EXACT)
+- click -> registration attribution window: 3 days
+- registration -> purchase attribution window: 7 days
+- If user registers after 3 days from click: do NOT attribute.
+- Qualified purchase definition (for BOTH affiliate and referral):
+  - ONLY the first successful purchase by that referred user
+  - purchase must occur within 7 days after that user’s registration time
+- If both affiliate and referral codes are present, affiliate wins and referral is ignored.
+- Attribution is FIRST-TOUCH within the 3-day window (do not overwrite existing attribution once user is tagged).
+
+TRACKED EVENTS (MUST STORE)
+Track immutable events with timestamps:
+1) click event:
+   - code type (affiliate/referral)
+   - code value
+   - landing URL
+   - referrer
+   - user-agent
+   - IP (store hashed/anonymized if possible; if not, store raw but minimize use)
+   - created_at
+2) registration event:
+   - user id
+   - attributed affiliate_id OR referrer_user_id
+   - created_at
+3) purchase event:
+   - order/payment id
+   - user id
+   - amount, currency, challenge_id/product_id
+   - status (succeeded/failed/refunded)
+   - created_at
+4) purchase attribution snapshot:
+   - for audit: which code won, what tier/commission rate applied, discount applied, computed commission
+
+DISCOUNT (AFFILIATE BENEFIT)
+- Users tagged with an affiliate code at registration get 20% discount on their FIRST purchase only.
+- Discount must be shown as a line item and stored on the order/payment record:
+  - original_amount
+  - discount_amount
+  - final_amount
+  - discount_reason = "affiliate_20_percent"
+- Commission should be calculated on final_amount (after discount), unless otherwise specified (use final_amount).
+
+AFFILIATE COMMISSION MODEL (EXACT TIERS)
+Affiliate commission rate depends on number of QUALIFIED USERS (qualified = first successful purchase within 7 days of that user’s registration and attributed to the affiliate).
+Tier mapping:
+- 0–10 qualified first purchases: 10%
+- 11–30: 15%
+- 31–60: 20%
+- 61–100: 25%
+- 150+: 30%
+NOTE: There is a gap between 101–149; set 101–149 to 25% unless product says otherwise, but DO NOT assume silently — flag this in a TODO + ask me in a comment and keep 25% for MVP.
+Commissions are payable immediately after payment success, but dashboard metrics update daily at 08:00 UTC.
+
+DAILY ROLLUP JOB (08:00 UTC)
+Implement a daily cron job (node-cron) that at 08:00 UTC:
+- recomputes affiliate metrics, qualified counts, and commissions for the previous day and overall totals
+- recomputes referral progress and reward eligibility
+- stores rollup snapshots for fast dashboard rendering
+Also provide an endpoint to run rollups manually (admin-only) for testing.
+
+REFERRAL PROGRAM (USER → USER)
+- Each user has a referral code and referral link in their dashboard.
+- Show referral metrics:
+  - registrations attributed
+  - qualified purchases attributed (first purchase within 7 days)
+  - progress toward reward: X / 3
+Reward:
+- After 3 qualified referred purchases, user receives 1 free challenge.
+Implementation:
+- Create a RewardEntitlement record when threshold reached.
+- Create a redemption mechanism:
+  - either “free challenge credit” in user account
+  - or an internal coupon code that makes one challenge free
+Pick the simplest that fits existing “payment” model.
+- Must be idempotent: never issue duplicate rewards for the same milestone.
+- Add audit log.
+
+ANTI-FRAUD (MVP)
+Prevent self-referral/self-affiliate and basic abuse:
+- if referrer matches referred by email OR phone -> do not attribute, flag
+- if same device fingerprint OR same IP+UA hash (if device id not available) -> do not attribute, flag
+- rate-limit click endpoints
+- store fraud flags in DB and show in admin view
+
+AFFILIATE PROGRAM (PARTNER)
+Affiliate lifecycle:
+1) Public “Affiliate Program” page with “Apply Now” button.
+2) Application form fields:
+   - name
+   - social media channels (free text or multiple fields)
+   - contact details (telegram/phone/email/discord/x etc)
+3) On submit, create an AffiliateApplication in DB.
+4) Admin panel:
+   - list applications with status (pending/approved/rejected)
+   - approve/reject actions
+   - on approve: create Affiliate account/profile with:
+       - affiliate_code (unique)
+       - affiliate_slug (unique)
+       - login credentials flow (send invite link or allow password set). For MVP: admin sets temporary password and affiliate must reset on first login, OR magic link (choose simplest).
+   - record who approved and timestamp
+5) After approval, affiliate can log into affiliate dashboard and see their portal.
+
+AFFILIATE PORTAL REQUIREMENTS
+- Show metrics:
+  - clicks
+  - registrations
+  - qualified first purchases
+  - commission totals
+- Show referred users list:
+  - UID (internal user id)
+  - purchase value (final_amount)
+  - purchase timestamp
+- Affiliate can create additional tracking links/codes (sub-ids) for campaign tracking.
+  - Example: affiliate_code + sub_id
+  - Track metrics per sub-id link.
+- Provide default affiliate link.
+
+ADMIN PANEL (EXPAND BASIC ADMIN)
+Extend existing basic admin panel to include:
+- Affiliate Applications (approve/reject)
+- Affiliates (enable/disable, view metrics, adjust slug, set commission override if needed)
+- Fraud flags list
+- Referral reward entitlements list
+All admin routes must be admin-protected.
+
+FRONTEND UI (React + Wouter + shadcn)
+Add/modify pages:
+- /affiliate (public program page)
+- /affiliate/apply (application form)
+- /a/:affiliateSlug or /a?aff=CODE (landing handler for affiliate clicks; can redirect to home/registration)
+- /r/:refCode (landing handler for referrals)
+- /dashboard/referrals (user referral section)
+- /affiliate/dashboard (partner portal, protected)
+- /admin/affiliates, /admin/affiliate-applications, /admin/fraud, /admin/rewards (or merge into existing admin nav)
+Use Tailwind + shadcn for consistent UI.
+
+BACKEND API ENDPOINTS (EXAMPLES; ADAPT TO REPO)
+- POST /api/track/click (affiliate/referral click)
+- POST /api/auth/signup, /api/auth/login, /api/auth/logout, /api/auth/me
+- POST /api/affiliate/apply
+- GET /api/admin/affiliate-applications
+- POST /api/admin/affiliate-applications/:id/approve
+- POST /api/admin/affiliate-applications/:id/reject
+- GET /api/affiliate/dashboard (for affiliate)
+- GET /api/user/referrals (for user)
+- POST /api/admin/run-rollup (admin-only)
+Integrate with existing payment endpoints:
+- on payment success: write purchase + trigger commission/reward evaluation (but dashboards reflect at 08:00 UTC via rollup)
+
+TESTS + DOCS (REQUIRED)
+- Add unit tests for:
+  - attribution within windows
+  - affiliate-over-referral priority
+  - “first purchase only within 7 days” qualification
+  - reward issuance idempotency
+- Add docs:
+  - ENV vars (DB, JWT secret, base URLs)
+  - How to run locally (docker-compose, migrations, seed admin user)
+  - Manual happy-path checklist:
+     1) click affiliate link -> register within 3 days -> first purchase within 7 days -> discount applied -> commission recorded -> visible after next 08:00 UTC rollup
+     2) referral link -> 3 qualified purchases -> reward entitlement created -> redeem free challenge
+
+STOP CONDITIONS
+If you discover missing critical pieces in repo (e.g., payment success callback, challenge catalog), do not invent hidden systems. Implement stubs with clear TODOs and proceed with what exists, keeping interfaces clean.

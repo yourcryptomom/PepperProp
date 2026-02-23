@@ -23,12 +23,19 @@ import Terminal from "@/pages/terminal";
 import Dashboard from "@/pages/dashboard";
 import Account from "@/pages/account";
 import Payouts from "@/pages/payouts";
-import AffiliateDashboard from "@/pages/affiliate-dashboard";
+import AffiliateLanding from "@/pages/affiliate-landing";
+import AffiliateApply from "@/pages/affiliate-apply";
+import AffiliatePortal from "@/pages/affiliate-portal";
+import ReferralDashboard from "@/pages/referral-dashboard";
 import AdminOverview from "@/pages/admin/index";
 import AdminUsers from "@/pages/admin/users";
 import UserDetail from "@/pages/admin/user-detail";
 import AdminSettings from "@/pages/admin/settings";
 import AdminAudit from "@/pages/admin/audit";
+import AdminAffiliateApplications from "@/pages/admin/affiliate-applications";
+import AdminAffiliates from "@/pages/admin/affiliates";
+import AdminFraud from "@/pages/admin/fraud";
+import AdminRewards from "@/pages/admin/rewards";
 import DemoTools from "@/pages/admin/demo-tools";
 
 function Router() {
@@ -42,24 +49,31 @@ function Router() {
       <Route path="/register" component={Register} />
       <Route path="/faq" component={FAQ} />
       <Route path="/academy" component={Academy} />
-      
+      <Route path="/affiliate" component={AffiliateLanding} />
+      <Route path="/affiliate/apply" component={AffiliateApply} />
+
       {/* Trader Routes */}
       <Route path="/terminal" component={Terminal} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/account" component={Account} />
       <Route path="/payouts" component={Payouts} />
-      
-      {/* Affiliate Routes */}
-      <Route path="/affiliate/dashboard" component={AffiliateDashboard} />
-      
+      <Route path="/dashboard/referrals" component={ReferralDashboard} />
+
+      {/* Affiliate Portal */}
+      <Route path="/affiliate/dashboard" component={AffiliatePortal} />
+
       {/* Admin Routes */}
       <Route path="/admin" component={AdminOverview} />
       <Route path="/admin/users" component={AdminUsers} />
       <Route path="/admin/user/:id" component={UserDetail} />
       <Route path="/admin/settings" component={AdminSettings} />
       <Route path="/admin/audit" component={AdminAudit} />
+      <Route path="/admin/affiliate-applications" component={AdminAffiliateApplications} />
+      <Route path="/admin/affiliates" component={AdminAffiliates} />
+      <Route path="/admin/fraud" component={AdminFraud} />
+      <Route path="/admin/rewards" component={AdminRewards} />
       <Route path="/admin/demo-tools" component={DemoTools} />
-      
+
       {/* Fallback */}
       <Route component={NotFound} />
     </Switch>
@@ -71,7 +85,7 @@ function AppLayout() {
     "--sidebar-width": "14rem",
     "--sidebar-width-icon": "3rem",
   };
-  
+
   return (
     <SidebarProvider style={style as React.CSSProperties}>
       <div className="flex h-screen w-full">
@@ -88,12 +102,10 @@ function AppLayout() {
 }
 
 function App() {
-  const { theme, setChallengeAccount, demoMode } = useAppStore();
-  
-  // Initialize WebSocket connection
+  const { theme } = useAppStore();
+
   useWebSocket();
-  
-  // Initialize dark mode
+
   useEffect(() => {
     if (theme === "dark") {
       document.documentElement.classList.add("dark");
@@ -101,34 +113,7 @@ function App() {
       document.documentElement.classList.remove("dark");
     }
   }, [theme]);
-  
-  // Initialize demo challenge account
-  useEffect(() => {
-    if (demoMode) {
-      setChallengeAccount({
-        id: "demo-acc",
-        userId: "demo-trader",
-        planId: "25k",
-        status: "active",
-        startingBalance: 25000,
-        currentBalance: 26500,
-        equity: 26800,
-        unrealizedPnl: 300,
-        realizedPnl: 1500,
-        tradingDays: 3,
-        dailyPnl: 450,
-        dailyLossLimit: 1250,
-        totalDrawdown: 2500,
-        highWaterMark: 26500,
-        profitTargetReached: false,
-        dailyLossBreached: false,
-        totalDrawdownBreached: false,
-        createdAt: new Date().toISOString(),
-        lastTradedAt: new Date().toISOString(),
-      });
-    }
-  }, [demoMode, setChallengeAccount]);
-  
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>

@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link, useLocation } from "wouter";
+import { useState, useEffect } from "react";
+import { Link, useLocation, useSearch } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -7,63 +7,77 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { useAppStore } from "@/lib/store";
+import { apiRequest } from "@/lib/queryClient";
 import { DollarSign, Loader2, ArrowRight } from "lucide-react";
 
 export default function Register() {
   const [, setLocation] = useLocation();
+  const search = useSearch();
   const { toast } = useToast();
-  const { setCurrentUser } = useAppStore();
-  
+  const { setCurrentUser, setAuthToken } = useAppStore();
+
   const [isLoading, setIsLoading] = useState(false);
   const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
+  const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [agreeTerms, setAgreeTerms] = useState(false);
-  
+
+  const params = new URLSearchParams(search);
+  const refCode = params.get("ref") || "";
+  const affCode = params.get("aff") || "";
+
+  useEffect(() => {
+    if (refCode || affCode) {
+      apiRequest("POST", "/api/track/click", {
+        codeType: affCode ? "affiliate" : "referral",
+        codeValue: affCode || refCode,
+        landingUrl: window.location.href,
+        referrer: document.referrer,
+      }).catch(() => {});
+    }
+  }, [refCode, affCode]);
+
   const handleRegister = async () => {
     if (password !== confirmPassword) {
-      toast({
-        title: "Error",
-        description: "Passwords do not match.",
-        variant: "destructive",
-      });
+      toast({ title: "Error", description: "Passwords do not match.", variant: "destructive" });
       return;
     }
-    
+    if (password.length < 6) {
+      toast({ title: "Error", description: "Password must be at least 6 characters.", variant: "destructive" });
+      return;
+    }
     if (!agreeTerms) {
-      toast({
-        title: "Error",
-        description: "Please agree to the terms of service.",
-        variant: "destructive",
-      });
+      toast({ title: "Error", description: "Please agree to the terms of service.", variant: "destructive" });
       return;
     }
-    
+
     setIsLoading(true);
-    
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    
-    // Mock registration
-    setCurrentUser({
-      id: `user-${Date.now()}`,
-      email,
-      username,
-      role: "trader",
-      kycStatus: "pending",
-      createdAt: new Date().toISOString(),
-    });
-    
-    toast({
-      title: "Account created!",
-      description: "Welcome to PepperProp. Let's get you funded!",
-    });
-    
-    setIsLoading(false);
-    setLocation("/pricing");
+    try {
+      const res = await apiRequest("POST", "/api/auth/register", {
+        email,
+        username,
+        password,
+        phone: phone || undefined,
+        ref: refCode || undefined,
+        aff: affCode || undefined,
+      });
+      const data = await res.json();
+
+      setCurrentUser(data.user);
+      setAuthToken(data.token);
+
+      toast({ title: "Account created!", description: "Welcome to PepperProp. Let's get you funded!" });
+      setLocation("/pricing");
+    } catch (err: any) {
+      const msg = err.message?.includes("400") ? "Email already registered" : "Registration failed. Please try again.";
+      toast({ title: "Error", description: msg, variant: "destructive" });
+    } finally {
+      setIsLoading(false);
+    }
   };
-  
+
   return (
     <div className="min-h-screen flex items-center justify-center py-12 px-4">
       <Card className="w-full max-w-md" data-testid="card-register">
@@ -73,8 +87,13 @@ export default function Register() {
           </div>
           <CardTitle className="text-2xl">Create Account</CardTitle>
           <CardDescription>Join PepperProp and start your trading journey</CardDescription>
+          {(refCode || affCode) && (
+            <p className="text-xs text-muted-foreground mt-1">
+              {affCode ? "Referred by an affiliate partner" : "Referred by a friend"}
+            </p>
+          )}
         </CardHeader>
-        
+
         <CardContent className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="username">Username</Label>
@@ -86,7 +105,7 @@ export default function Register() {
               data-testid="input-username"
             />
           </div>
-          
+
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
             <Input
@@ -98,7 +117,19 @@ export default function Register() {
               data-testid="input-email"
             />
           </div>
-          
+
+          <div className="space-y-2">
+            <Label htmlFor="phone">Phone (optional)</Label>
+            <Input
+              id="phone"
+              type="tel"
+              placeholder="+1 234 567 8900"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              data-testid="input-phone"
+            />
+          </div>
+
           <div className="space-y-2">
             <Label htmlFor="password">Password</Label>
             <Input
@@ -110,7 +141,7 @@ export default function Register() {
               data-testid="input-password"
             />
           </div>
-          
+
           <div className="space-y-2">
             <Label htmlFor="confirm-password">Confirm Password</Label>
             <Input
@@ -122,7 +153,7 @@ export default function Register() {
               data-testid="input-confirm-password"
             />
           </div>
-          
+
           <div className="flex items-center space-x-2">
             <Checkbox
               id="terms"
@@ -130,21 +161,14 @@ export default function Register() {
               onCheckedChange={(checked) => setAgreeTerms(checked as boolean)}
               data-testid="checkbox-terms"
             />
-            <label
-              htmlFor="terms"
-              className="text-sm text-muted-foreground cursor-pointer"
-            >
+            <label htmlFor="terms" className="text-sm text-muted-foreground cursor-pointer">
               I agree to the{" "}
-              <Link href="#" className="text-primary hover:underline">
-                Terms of Service
-              </Link>{" "}
+              <Link href="#" className="text-primary hover:underline">Terms of Service</Link>{" "}
               and{" "}
-              <Link href="#" className="text-primary hover:underline">
-                Privacy Policy
-              </Link>
+              <Link href="#" className="text-primary hover:underline">Privacy Policy</Link>
             </label>
           </div>
-          
+
           <Button
             className="w-full"
             onClick={handleRegister}
@@ -161,7 +185,7 @@ export default function Register() {
             )}
           </Button>
         </CardContent>
-        
+
         <CardFooter>
           <div className="text-sm text-center w-full">
             <span className="text-muted-foreground">Already have an account? </span>

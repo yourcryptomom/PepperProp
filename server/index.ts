@@ -1,7 +1,9 @@
 import express, { type Request, Response, NextFunction } from "express";
-import { registerRoutes } from "./routes";
+import { registerRoutes, runDailyRollup } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
+import { storage } from "./storage";
+import cron from "node-cron";
 
 const app = express();
 const httpServer = createServer(app);
@@ -60,7 +62,18 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  await storage.seedInitialData();
   await registerRoutes(httpServer, app);
+
+  cron.schedule("0 8 * * *", async () => {
+    console.log("Running daily rollup at 08:00 UTC...");
+    try {
+      await runDailyRollup();
+      console.log("Daily rollup completed.");
+    } catch (err) {
+      console.error("Daily rollup failed:", err);
+    }
+  }, { timezone: "UTC" });
 
   app.use((err: any, _req: Request, res: Response, next: NextFunction) => {
     const status = err.status || err.statusCode || 500;

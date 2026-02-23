@@ -15,6 +15,10 @@ import {
   BadgeDollarSign,
   Wrench,
   History,
+  Gift,
+  AlertTriangle,
+  Trophy,
+  UserPlus,
 } from "lucide-react";
 import {
   Sidebar,
@@ -36,6 +40,7 @@ const publicItems = [
   { title: "Pricing", url: "/pricing", icon: BadgeDollarSign },
   { title: "FAQ", url: "/faq", icon: HelpCircle },
   { title: "Academy", url: "/academy", icon: FileText },
+  { title: "Affiliate", url: "/affiliate", icon: Users },
 ];
 
 const traderItems = [
@@ -43,15 +48,20 @@ const traderItems = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
   { title: "Account", url: "/account", icon: UserCircle },
   { title: "Payouts", url: "/payouts", icon: Wallet },
+  { title: "Referrals", url: "/dashboard/referrals", icon: Gift },
 ];
 
 const affiliateItems = [
-  { title: "Affiliate Dashboard", url: "/affiliate/dashboard", icon: Users },
+  { title: "Affiliate Portal", url: "/affiliate/dashboard", icon: Users },
 ];
 
 const adminItems = [
   { title: "Admin Overview", url: "/admin", icon: Shield },
   { title: "Users", url: "/admin/users", icon: Users },
+  { title: "Affiliate Apps", url: "/admin/affiliate-applications", icon: UserPlus },
+  { title: "Affiliates", url: "/admin/affiliates", icon: Users },
+  { title: "Fraud Flags", url: "/admin/fraud", icon: AlertTriangle },
+  { title: "Rewards", url: "/admin/rewards", icon: Trophy },
   { title: "Settings", url: "/admin/settings", icon: Settings },
   { title: "Audit Log", url: "/admin/audit", icon: History },
   { title: "Demo Tools", url: "/admin/demo-tools", icon: Wrench },
@@ -66,7 +76,7 @@ export function AppSidebar() {
     return location.startsWith(url);
   };
   
-  const showTraderSection = demoMode || (currentUser?.role === "trader" || currentUser?.role === "admin");
+  const showTraderSection = demoMode || (currentUser?.role === "user" || currentUser?.role === "admin");
   const showAffiliateSection = demoMode || (currentUser?.role === "affiliate" || currentUser?.role === "admin");
   const showAdminSection = demoMode || currentUser?.role === "admin";
   
